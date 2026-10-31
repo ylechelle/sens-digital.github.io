@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sens Digital — Yann Lechelle</title>
 
-<meta name="description" data-lang="fr" content="Yann Lechelle — opérateur high-tech, business angel, conférencier.">
-<meta name="description" data-lang="en" content="Yann Lechelle — high-tech operator, angel investor, keynote speaker.">
+<meta name="description" data-lang="fr" content="Yann Lechelle — opérateur high-tech, business angel, conférencier. Conseil, investissement, coaching de fondateurs.">
+<meta name="description" data-lang="en" content="Yann Lechelle — high-tech operator, angel investor, keynote speaker. Advisory, investment, founder coaching.">
 
 <link rel="alternate" hreflang="fr" href="https://sens-digital.fr/">
 <link rel="alternate" hreflang="en" href="https://sens-digital.fr/">
@@ -26,18 +26,19 @@
 
 <style>
   :root {
-    --bg: #f5f6f9;
-    --ink: #0d111a;
+    --bg: #f5f6f9;          /* cool paper, complements the slate logo */
+    --ink: #0d111a;         /* near-black with a blue undertone */
     --muted: #6a7388;
     --rule: #e2e5ec;
-    --accent: #5a6a85;
-    --accent-mid: #8b9bb2;
-    --accent-soft: #a3b7d1;
+    --accent: #5a6a85;      /* deeper draw from logo slate-blue */
+    --accent-soft: #a3b7d1; /* periwinkle from the logo */
+    --accent-mid: #8b9bb2;  /* mid slate from the logo */
     --max: 1100px;
     --pad: clamp(1.25rem, 4vw, 3rem);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--bg);
@@ -47,9 +48,6 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
   }
 
   a { color: var(--ink); text-decoration: none; }
@@ -59,7 +57,14 @@
   html[lang="fr"] [data-lang="en"] { display: none; }
   html[lang="en"] [data-lang="fr"] { display: none; }
 
+  /* Header */
   header.site {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
     border-bottom: 1px solid var(--rule);
   }
   .bar {
@@ -83,20 +88,15 @@
     image-rendering: crisp-edges;
     display: block;
   }
-  .social {
+  nav.primary {
     margin-left: auto;
-    color: var(--muted);
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    font-size: 0.92rem;
   }
-  .social:hover { color: var(--ink); }
-  .social::after {
-    content: ' ↗';
-    color: var(--accent);
-    font-weight: 700;
-  }
-
+  nav.primary a { color: var(--muted); font-weight: 500; }
+  nav.primary a:hover { color: var(--ink); }
   .lang {
     border: 1px solid var(--rule);
     background: transparent;
@@ -112,11 +112,20 @@
   .lang:hover { border-color: var(--ink); }
   .lang .active { color: var(--accent); }
 
-  main { flex: 1; display: flex; align-items: center; }
+  /* Layout helpers */
+  main { display: block; }
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+  section { padding: clamp(4rem, 9vw, 7rem) 0; border-bottom: 1px solid var(--rule); }
+  section:last-of-type { border-bottom: none; }
 
+  /* Hero */
   .hero {
-    padding: clamp(4rem, 10vw, 8rem) 0;
-    width: 100%;
+    padding: clamp(5rem, 12vw, 9rem) 0 clamp(4rem, 9vw, 7rem);
+    border-bottom: 1px solid var(--rule);
   }
   .hero-grid {
     max-width: var(--max);
@@ -125,7 +134,7 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: clamp(2rem, 5vw, 4rem);
-    align-items: center;
+    align-items: end;
   }
   @media (min-width: 820px) {
     .hero-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
@@ -152,7 +161,12 @@
     line-height: 1.55;
     max-width: 36ch;
     color: #2a2a28;
-    margin: 0;
+    margin: 0 0 1.25rem;
+  }
+  .sub {
+    color: var(--muted);
+    max-width: 42ch;
+    font-size: 0.98rem;
   }
 
   .portrait {
@@ -173,8 +187,141 @@
     filter: saturate(1.02);
   }
 
+  /* Section heading */
+  .section-head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  @media (min-width: 820px) {
+    .section-head { grid-template-columns: 14rem 1fr; gap: 3rem; align-items: baseline; }
+  }
+  .section-num {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .section-num b { color: var(--accent); font-weight: 700; margin-right: 0.6rem; }
+  h2 {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .copy-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  @media (min-width: 820px) {
+    .copy-grid { grid-template-columns: 14rem 1fr; gap: 3rem; }
+  }
+  .copy-grid .side { color: var(--muted); font-size: 0.92rem; }
+  .copy p { margin: 0 0 1rem; font-size: 1.05rem; max-width: 60ch; }
+  .copy p.lead-sm { font-size: 1.18rem; line-height: 1.5; max-width: 52ch; color: #1a1a18; }
+
+  /* Themed list */
+  ul.themes {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    max-width: 60ch;
+  }
+  ul.themes li {
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    align-items: baseline;
+    font-size: 1rem;
+  }
+  ul.themes li span.k {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+  ul.themes li b { font-weight: 600; }
+  ul.themes li em { font-style: normal; color: var(--muted); display: block; font-size: 0.92rem; margin-top: 0.15rem; }
+
+  /* CTA */
+  .cta-row { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.2rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.ghost:hover { color: var(--bg); }
+  .btn .arr { transition: transform 0.15s ease; }
+  .btn:hover .arr { transform: translate(2px, -2px); }
+
+  /* Contact */
+  .contacts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+    max-width: 52ch;
+  }
+  .contacts li {
+    border-top: 1px solid var(--rule);
+    padding: 1rem 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .contacts li:last-child { border-bottom: 1px solid var(--rule); }
+  .contacts .label { color: var(--muted); font-size: 0.84rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .contacts a { font-weight: 600; font-size: 1.05rem; }
+  .contacts a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+  /* Footer */
+  footer.site {
+    padding: 2rem 0 3rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+  footer .bar { padding-top: 1.5rem; padding-bottom: 0; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--rule); }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--ink); }
+  footer .right { margin-left: auto; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+
+  /* External arrow */
+  .ext::after {
+    content: ' ↗';
+    color: var(--accent);
+    font-weight: 700;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; animation: none !important; }
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+
+  /* Mobile nav: collapse some links */
+  @media (max-width: 640px) {
+    nav.primary { gap: 0.9rem; font-size: 0.85rem; }
+    nav.primary a.optional { display: none; }
   }
 </style>
 </head>
@@ -182,17 +329,23 @@
 
 <header class="site">
   <div class="bar">
-    <a class="wordmark" href="/" aria-label="Sens Digital">
+    <a class="wordmark" href="#top" aria-label="Sens Digital">
       <img src="long.png" alt="Sens Digital" width="274" height="68">
     </a>
-    <a class="social" href="https://www.linkedin.com/in/ylechelle/" target="_blank" rel="noopener">LinkedIn</a>
-    <button class="lang" id="langToggle" type="button" aria-label="Switch language">
-      <span id="lang-fr" class="active">FR</span> / <span id="lang-en">EN</span>
-    </button>
+    <nav class="primary" aria-label="Primary">
+      <a href="#speaking"><span data-lang="fr">Conférences</span><span data-lang="en">Speaking</span></a>
+      <a href="#ventures"><span data-lang="fr">Investir &amp; coacher</span><span data-lang="en">Invest &amp; coach</span></a>
+      <a href="https://ouvertarisme.fr" target="_blank" rel="noopener" class="ext">Ouvertarisme</a>
+      <a href="#contact" class="optional">Contact</a>
+      <button class="lang" id="langToggle" type="button" aria-label="Switch language">
+        <span id="lang-fr" class="active">FR</span> / <span id="lang-en">EN</span>
+      </button>
+    </nav>
   </div>
 </header>
 
-<main>
+<main id="top">
+
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-grid">
       <div>
@@ -208,13 +361,158 @@
           <span data-lang="fr">Trois décennies à construire, financer et accompagner des entreprises technologiques — de la salle des machines aux conseils d'administration.</span>
           <span data-lang="en">Three decades building, funding and coaching technology companies — from the engine room to the boardroom.</span>
         </p>
+        <p class="sub">
+          <span data-lang="fr">Basé à Paris. Disponible pour conférences, mandats d'angel investor et coaching de fondateurs.</span>
+          <span data-lang="en">Based in Paris. Available for keynotes, angel investments and founder coaching.</span>
+        </p>
       </div>
       <div class="portrait">
         <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/2017-06_-_Dark_BG_-_Yann_Lechelle.jpg" alt="Portrait de Yann Lechelle" loading="lazy">
       </div>
     </div>
   </section>
+
+  <section id="speaking" aria-labelledby="speaking-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num"><b>01</b> <span data-lang="fr">Conférences</span><span data-lang="en">Speaking</span></p>
+        <h2 id="speaking-title">
+          <span data-lang="fr">Des idées qui voyagent — délivrées avec passion et précision.</span>
+          <span data-lang="en">Ideas worth sharing — delivered with passion and precision.</span>
+        </h2>
+      </div>
+
+      <div class="copy-grid">
+        <div class="side">
+          <span data-lang="fr">Keynotes, panels, masterclass.<br>FR / EN, en présentiel ou distanciel.</span>
+          <span data-lang="en">Keynotes, panels, masterclasses.<br>FR / EN, in-person or remote.</span>
+        </div>
+        <div class="copy">
+          <p class="lead-sm">
+            <span data-lang="fr">J'interviens auprès d'organisations, d'écoles et de conférences sur la résilience numérique, l'intelligence artificielle, et la manière dont l'open source transforme l'économie.</span>
+            <span data-lang="en">I speak to organisations, schools and conferences about digital resilience, artificial intelligence, and how open source is reshaping the economy.</span>
+          </p>
+
+          <ul class="themes">
+            <li>
+              <span class="k">01</span>
+              <div>
+                <b><span data-lang="fr">Résilience numérique &amp; IA</span><span data-lang="en">Digital resilience &amp; AI</span></b>
+                <em><span data-lang="fr">Pourquoi l'Europe doit reprendre la main sur ses infrastructures critiques.</span><span data-lang="en">Why Europe must take back control of its critical infrastructure.</span></em>
+              </div>
+            </li>
+            <li>
+              <span class="k">02</span>
+              <div>
+                <b><span data-lang="fr">Bâtir une scale-up deep-tech</span><span data-lang="en">Operating a deep-tech scale-up</span></b>
+                <em><span data-lang="fr">Leçons concrètes d'opérateur, de la R&amp;D au go-to-market mondial.</span><span data-lang="en">Practical operator lessons, from R&amp;D to global go-to-market.</span></em>
+              </div>
+            </li>
+            <li>
+              <span class="k">03</span>
+              <div>
+                <b><span data-lang="fr">Open source &amp; ouvertarisme</span><span data-lang="en">Open source &amp; openism</span></b>
+                <em><span data-lang="fr">L'ouverture comme stratégie économique, démocratique et culturelle.</span><span data-lang="en">Openness as an economic, democratic and cultural strategy.</span></em>
+              </div>
+            </li>
+            <li>
+              <span class="k">04</span>
+              <div>
+                <b><span data-lang="fr">Investir dans la deep-tech française</span><span data-lang="en">Investing in French deep-tech</span></b>
+                <em><span data-lang="fr">Ce qui distingue un projet finançable d'une promesse séduisante.</span><span data-lang="en">What separates a fundable project from a seductive promise.</span></em>
+              </div>
+            </li>
+          </ul>
+
+          <div class="cta-row">
+            <a class="btn" href="https://www.linkedin.com/in/ylechelle/" target="_blank" rel="noopener">
+              <span data-lang="fr">Inviter Yann sur LinkedIn</span><span data-lang="en">Book Yann on LinkedIn</span>
+              <span class="arr">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ventures" aria-labelledby="ventures-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num"><b>02</b> <span data-lang="fr">Investir &amp; coacher</span><span data-lang="en">Invest &amp; coach</span></p>
+        <h2 id="ventures-title">
+          <span data-lang="fr">Du capital, du temps, et un point de vue d'opérateur.</span>
+          <span data-lang="en">Capital, time, and an operator's point of view.</span>
+        </h2>
+      </div>
+
+      <div class="copy-grid">
+        <div class="side">
+          <span data-lang="fr">Angel investing.<br>Coaching de fondateurs.<br>Conseil stratégique.</span>
+          <span data-lang="en">Angel investing.<br>Founder coaching.<br>Strategic advisory.</span>
+        </div>
+        <div class="copy">
+          <p class="lead-sm">
+            <span data-lang="fr">J'investis aux côtés de fondateurs ambitieux et les accompagne dans la durée — sur les arbitrages produit, l'organisation, les levées et les décisions de gouvernance.</span>
+            <span data-lang="en">I back ambitious founders and stay close over time — on product trade-offs, organisation, fundraising and governance calls.</span>
+          </p>
+          <p>
+            <span data-lang="fr">Un portefeuille en deep-tech, IA et fintech, ponctué de sorties notables&nbsp;: Sqreen (acquis par Datadog), Groq (acquis par Nvidia), Anthropic (secondaire pré-IPO). L'essentiel reste discret par principe.</span>
+            <span data-lang="en">A deep-tech, AI and fintech portfolio punctuated by notable exits — Sqreen to Datadog, Groq to Nvidia, Anthropic in pre-IPO secondary. Most stays quiet by design.</span>
+          </p>
+
+          <div class="cta-row">
+            <a class="btn" href="https://www.linkedin.com/in/ylechelle/" target="_blank" rel="noopener">
+              <span data-lang="fr">Me joindre sur LinkedIn</span><span data-lang="en">Reach me on LinkedIn</span>
+              <span class="arr">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num"><b>03</b> Contact</p>
+        <h2 id="contact-title">
+          <span data-lang="fr">Une idée, un projet, une scène à remplir&nbsp;?</span>
+          <span data-lang="en">An idea, a project, a stage to fill?</span>
+        </h2>
+      </div>
+
+      <div class="copy-grid">
+        <div class="side">
+          <span data-lang="fr">Pas de formulaire.<br>Un message direct,<br>une réponse personnelle.</span>
+          <span data-lang="en">No form.<br>A direct message,<br>a personal reply.</span>
+        </div>
+        <div>
+          <ul class="contacts">
+            <li>
+              <span class="label">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/ylechelle/" target="_blank" rel="noopener">linkedin.com/in/ylechelle</a>
+            </li>
+            <li>
+              <span class="label"><span data-lang="fr">Livre</span><span data-lang="en">Book</span></span>
+              <a href="https://ouvertarisme.fr" target="_blank" rel="noopener">ouvertarisme.fr</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<footer class="site">
+  <div class="bar">
+    <span>© <span id="year"></span> Sens Digital — Yann Lechelle</span>
+    <span class="right">
+      <a href="https://ouvertarisme.fr" target="_blank" rel="noopener">Ouvertarisme ↗</a>
+      <a href="https://www.linkedin.com/in/ylechelle/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </span>
+  </div>
+</footer>
 
 <script>
   (function () {
@@ -238,6 +536,8 @@
     btn.addEventListener('click', function () {
       apply(html.lang === 'fr' ? 'en' : 'fr');
     });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
   })();
 </script>
 
