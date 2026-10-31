@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sens Digital — Yann Lechelle</title>
+
+<meta name="description" data-lang="fr" content="Yann Lechelle — opérateur high-tech, business angel, conférencier.">
+<meta name="description" data-lang="en" content="Yann Lechelle — high-tech operator, angel investor, keynote speaker.">
+
+<link rel="alternate" hreflang="fr" href="https://sens-digital.fr/">
+<link rel="alternate" hreflang="en" href="https://sens-digital.fr/">
+<link rel="canonical" href="https://sens-digital.fr/">
+
+<meta property="og:title" content="Sens Digital — Yann Lechelle">
+<meta property="og:description" content="High-tech operator, angel investor, keynote speaker.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sens-digital.fr/">
+<meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/8/8f/2017-06_-_Dark_BG_-_Yann_Lechelle.jpg">
+
+<link rel="icon" type="image/png" href="hand.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #f5f6f9;
+    --ink: #0d111a;
+    --muted: #6a7388;
+    --rule: #e2e5ec;
+    --accent: #5a6a85;
+    --accent-mid: #8b9bb2;
+    --accent-soft: #a3b7d1;
+    --max: 1100px;
+    --pad: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, ui-sans-serif, sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  a { color: var(--ink); text-decoration: none; }
+  a:hover { color: var(--accent); }
+
+  /* Language toggle visibility */
+  html[lang="fr"] [data-lang="en"] { display: none; }
+  html[lang="en"] [data-lang="fr"] { display: none; }
+
+  header.site {
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0.9rem var(--pad);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+  }
+  .wordmark img {
+    height: 28px;
+    width: auto;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    display: block;
+  }
+  .social {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .social:hover { color: var(--ink); }
+  .social::after {
+    content: ' ↗';
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .lang {
+    border: 1px solid var(--rule);
+    background: transparent;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .lang:hover { border-color: var(--ink); }
+  .lang .active { color: var(--accent); }
+
+  main { flex: 1; display: flex; align-items: center; }
+
+  .hero {
+    padding: clamp(4rem, 10vw, 8rem) 0;
+    width: 100%;
+  }
+  .hero-grid {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  @media (min-width: 820px) {
+    .hero-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.74rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0 0 1.2rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 7vw, 5.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    margin: 0 0 1.5rem;
+  }
+  h1 .accent { color: var(--accent); }
+  h1 .accent-mid { color: var(--accent-mid); }
+  .lead {
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.55;
+    max-width: 36ch;
+    color: #2a2a28;
+    margin: 0;
+  }
+
+  .portrait {
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 4 / 5;
+    justify-self: end;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(13, 17, 26, 0.28);
+    background: var(--accent-soft);
+  }
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(1.02);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="wordmark" href="/" aria-label="Sens Digital">
+      <img src="long.png" alt="Sens Digital" width="274" height="68">
+    </a>
+    <a class="social" href="https://www.linkedin.com/in/ylechelle/" target="_blank" rel="noopener">LinkedIn</a>
+    <button class="lang" id="langToggle" type="button" aria-label="Switch language">
+      <span id="lang-fr" class="active">FR</span> / <span id="lang-en">EN</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">
+          <span data-lang="fr">Yann Lechelle — Sens Digital</span>
+          <span data-lang="en">Yann Lechelle — Sens Digital</span>
+        </p>
+        <h1 id="hero-title">
+          <span data-lang="fr">Opérateur high-tech,<br><span class="accent-mid">investisseur</span>, <span class="accent">conférencier</span>.</span>
+          <span data-lang="en">High-tech operator,<br><span class="accent-mid">angel investor</span>, <span class="accent">speaker</span>.</span>
+        </h1>
+        <p class="lead">
+          <span data-lang="fr">Trois décennies à construire, financer et accompagner des entreprises technologiques — de la salle des machines aux conseils d'administration.</span>
+          <span data-lang="en">Three decades building, funding and coaching technology companies — from the engine room to the boardroom.</span>
+        </p>
+      </div>
+      <div class="portrait">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/2017-06_-_Dark_BG_-_Yann_Lechelle.jpg" alt="Portrait de Yann Lechelle" loading="lazy">
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  (function () {
+    var html = document.documentElement;
+    var btn = document.getElementById('langToggle');
+    var fr = document.getElementById('lang-fr');
+    var en = document.getElementById('lang-en');
+
+    function apply(lang) {
+      html.lang = lang;
+      fr.classList.toggle('active', lang === 'fr');
+      en.classList.toggle('active', lang === 'en');
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+
+    var stored = null;
+    try { stored = localStorage.getItem('lang'); } catch (e) {}
+    var initial = stored || ((navigator.language || 'fr').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+    apply(initial);
+
+    btn.addEventListener('click', function () {
+      apply(html.lang === 'fr' ? 'en' : 'fr');
+    });
+  })();
+</script>
+
+</body>
+</html>
