@@ -291,6 +291,24 @@
   ol.media-list .listen a { position: relative; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   ol.media-list .listen a:hover { color: var(--ink); }
 
+  /* Older videos stay in the page source, folded behind a button */
+  #videosList.folded li:nth-child(n+13) { display: none; }
+  .show-all {
+    display: block;
+    margin: 1.75rem auto 0;
+    padding: 0.65rem 1.3rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .show-all:hover { border-color: var(--ink); }
+  .show-all[hidden] { display: none; }
+
   /* Myths list — bilingual two-column pairing */
   ol.myths-list {
     list-style: none;
@@ -537,7 +555,17 @@
           <span data-lang="en">On stage, on camera.</span>
         </h2>
       </div>
-      <ol class="media-list">
+      <ol class="media-list" id="videosList">
+        <li><a href="https://www.youtube.com/watch?v=1UyUu5GF3Zk" target="_blank" rel="noopener">
+          <time class="date">2026·11</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-smarttech.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Smart Tech — <span data-lang="fr">émission du 5 novembre 2026</span><span data-lang="en">5 November 2026 show</span></span>
+            <div class="meta">B SMART — Delphine Sabattier, <span data-lang="fr">avec</span><span data-lang="en">with</span> Julien Pillot (Inseec, Omnes Education), Anna Dumont (Bionnov), Garance Mathias (Mathias Avocats) · 44 min</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
         <li><a href="https://www.youtube.com/watch?v=z1t-bp9UC3E" target="_blank" rel="noopener">
           <time class="date">2026·10</time>
           <span class="thumb playable"><img src="/assets/thumbs/video-nvidia.jpg" alt="" width="480" height="270" loading="lazy"></span>
@@ -554,6 +582,16 @@
           <div class="body">
             <span class="title">Géo-économie de la puissance&nbsp;: la France est-elle une colonie numérique&nbsp;?</span>
             <div class="meta">Bpifrance, Big 2026 — <span data-lang="fr">avec</span><span data-lang="en">with</span> Arnaud Caudoux (Bpifrance), Hélène Bringer (Thales / S3NS), Arno Pons (aDRI, Digital New Deal), Lionel Chaine (Bpifrance) · 1 h 06</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=TcJoJ2gpxu8" target="_blank" rel="noopener">
+          <time class="date">2026·07</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-healthdatahub.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">AIs Wide Open&nbsp;: la santé mérite une IA ouverte</span>
+            <div class="meta">Health Data Hub, <span data-lang="fr">Journée communs numériques en santé, PariSanté Campus</span><span data-lang="en">Digital commons in health day, PariSanté Campus</span> · 40 min</div>
           </div>
           <span class="lang-badge">FR</span>
         </a></li>
@@ -603,7 +641,7 @@
           <span class="thumb playable"><img src="/assets/thumbs/video-bsmart.jpg" alt="" width="480" height="270" loading="lazy"></span>
           <div class="body">
             <span class="title">Ouvertarisme&nbsp;: repenser le numérique face à l'enfermement technologique</span>
-            <div class="meta">B SMART, Smart Tech — 10 min</div>
+            <div class="meta">B SMART, Smart Tech — Delphine Sabattier · 10 min</div>
           </div>
           <span class="lang-badge">FR</span>
         </a></li>
@@ -638,6 +676,16 @@
           <span class="lang-badge">EN</span>
         </a></li>
 
+        <li><a href="https://www.youtube.com/watch?v=b0Ev6R-nnIs" target="_blank" rel="noopener">
+          <time class="date">2025·09</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-innovateeurope.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">How can Europe be a sparring partner for the US?</span>
+            <div class="meta">Innovate Europe! Podcast #4 — Clark Parsons · 57 min</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
         <li><a href="https://www.youtube.com/watch?v=_Gtj6de9dKA" target="_blank" rel="noopener">
           <time class="date">2025·07</time>
           <span class="thumb playable"><img src="/assets/thumbs/video-feuilleblanche.jpg" alt="" width="480" height="270" loading="lazy"></span>
@@ -658,12 +706,52 @@
           <span class="lang-badge">EN · FR</span>
         </a></li>
 
+        <li><a href="https://www.youtube.com/watch?v=Md7pW6wgifc" target="_blank" rel="noopener">
+          <time class="date">2025·06</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-iaethique.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">L'Europe peut-elle rivaliser avec les GAFAM&nbsp;?</span>
+            <div class="meta">IA Ethique Insider — Daphnée Lucenet · 1 h 12</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
         <li><a href="https://www.youtube.com/watch?v=lDo11oJHOkE" target="_blank" rel="noopener">
           <time class="date">2025·05</time>
           <span class="thumb playable"><img src="/assets/thumbs/video-aicorner.jpg" alt="" width="480" height="270" loading="lazy"></span>
           <div class="body">
             <span class="title">Europe vs États-Unis&nbsp;: la guerre économique de l'IA</span>
             <div class="meta">AI Partners, AI Corner #10 — 42 min</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=wVSsqnPV070" target="_blank" rel="noopener">
+          <time class="date">2025·05</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-ldia.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">L'IA open source pour développer la souveraineté de la France et de l'Europe</span>
+            <div class="meta">Les dessous de l'IA #1 — 1 h 07</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=xemVIRXdZyc" target="_blank" rel="noopener">
+          <time class="date">2025·05</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-france24.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Faut-il travailler avec ou contre l'IA&nbsp;?</span>
+            <div class="meta">France 24, Parlons-en — <span data-lang="fr">avec</span><span data-lang="en">with</span> Paola Tubaro (CNRS), Jean Cattan (Conseil national du numérique), Caroline Fredrickson (<span data-lang="fr">OIT</span><span data-lang="en">ILO</span>) · 46 min</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=r5Zp-3Yn9Xk" target="_blank" rel="noopener">
+          <time class="date">2025·04</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-evolis.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title"><span data-lang="fr">Vision pour l'avenir et open source — conférence</span><span data-lang="en">A vision for the future and open source — keynote</span></span>
+            <div class="meta">Evolis, Journée des Fluides · 51 min</div>
           </div>
           <span class="lang-badge">FR</span>
         </a></li>
@@ -696,6 +784,16 @@
             <div class="meta">AI Action Summit, Business Day, Station F — <span data-lang="fr">avec</span><span data-lang="en">with</span> Meredith Whittaker (Signal), Jonas Andrulis (Aleph Alpha), Océane Herrero (Politico) · 28 min</div>
           </div>
           <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=_I3iQKql-CY" target="_blank" rel="noopener">
+          <time class="date">2024·10</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-volcamp.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title"><span data-lang="fr">Keynote&nbsp;: la réglementation du monde numérique</span><span data-lang="en">Keynote: regulating the digital world</span></span>
+            <div class="meta">Volcamp 2024 · 48 min</div>
+          </div>
+          <span class="lang-badge">FR</span>
         </a></li>
 
         <li><a href="https://www.youtube.com/watch?v=MfzqgGMUBAE" target="_blank" rel="noopener">
@@ -733,7 +831,7 @@
           <span class="thumb playable"><img src="/assets/thumbs/video-sabatier.jpg" alt="" width="480" height="270" loading="lazy"></span>
           <div class="body">
             <span class="title">Data Sovereignty: Building a European Cloud</span>
-            <div class="meta"><span data-lang="fr">VivaTech 2022 — avec Delphine Sabatier</span><span data-lang="en">VivaTech 2022 — with Delphine Sabatier</span></div>
+            <div class="meta"><span data-lang="fr">VivaTech 2022 — avec Delphine Sabattier</span><span data-lang="en">VivaTech 2022 — with Delphine Sabattier</span></div>
           </div>
           <span class="lang-badge">FR · EN</span>
         </a></li>
@@ -744,6 +842,16 @@
           <div class="body">
             <span class="title">Cloud européen, sommes-nous à la hauteur des enjeux de souveraineté&nbsp;?</span>
             <div class="meta">Acteurs Publics — Cyber Gov TV, 3 min</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=UktJLTmt1BM" target="_blank" rel="noopener">
+          <time class="date">2022·02</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-dcmag.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Pourquoi Scaleway s'est désengagée de GAIA-X</span>
+            <div class="meta">DCmag — 19 min</div>
           </div>
           <span class="lang-badge">FR</span>
         </a></li>
@@ -768,6 +876,7 @@
           <span class="lang-badge">EN</span>
         </a></li>
       </ol>
+      <button class="show-all" id="videosMore" type="button" hidden><span data-lang="fr">Voir les 32 vidéos</span><span data-lang="en">Show all 32 videos</span></button>
     </div>
   </section>
 
@@ -1180,6 +1289,16 @@
 
     btn.addEventListener('click', function () {
       apply(html.lang === 'fr' ? 'en' : 'fr');
+    });
+
+    var list = document.getElementById('videosList');
+    var more = document.getElementById('videosMore');
+    list.classList.add('folded');
+    more.hidden = false;
+    more.addEventListener('click', function () {
+      list.classList.remove('folded');
+      more.hidden = true;
+      list.children[12].querySelector('a').focus({ preventScroll: true });
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();
