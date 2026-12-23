@@ -140,7 +140,7 @@
   }
 
   /* Sections */
-  section.cat { padding: clamp(3.5rem, 7vw, 5.5rem) 0; border-bottom: 1px solid var(--rule); }
+  section.cat { scroll-margin-top: 1rem; padding: clamp(3.5rem, 7vw, 5.5rem) 0; border-bottom: 1px solid var(--rule); }
   section.cat:last-of-type { border-bottom: none; }
 
   .section-head {
@@ -178,7 +178,7 @@
     border-top: 1px solid var(--rule);
   }
   ol.media-list li { border-bottom: 1px solid var(--rule); }
-  ol.media-list a, ol.media-list .entry {
+  ol.media-list li > a, ol.media-list .entry {
     display: grid;
     grid-template-columns: 5.5rem minmax(0, 1fr) auto;
     gap: 1.5rem;
@@ -210,8 +210,8 @@
     margin-left: 0.15rem;
     transition: opacity 0.15s ease, color 0.15s ease;
   }
-  ol.media-list a:hover .title { color: var(--accent); }
-  ol.media-list a:hover .title::after { opacity: 1; color: var(--accent); }
+  ol.media-list :is(li > a, .entry):hover .title { color: var(--accent); }
+  ol.media-list :is(li > a, .entry):hover .title::after { opacity: 1; color: var(--accent); }
   ol.media-list .meta {
     color: var(--muted);
     font-size: 0.86rem;
@@ -235,6 +235,61 @@
     font-style: italic;
     margin-left: 0.5rem;
   }
+
+  /* Vignettes: 16:9 for Videos, square for Podcasts */
+  #videos ol.media-list li > a { grid-template-columns: 5rem 144px minmax(0, 1fr) auto; }
+  #podcasts ol.media-list .entry { grid-template-columns: 5rem 88px minmax(0, 1fr) auto; }
+  #videos ol.media-list li > a, #podcasts ol.media-list .entry { gap: 1.25rem; align-items: center; }
+  #videos .date, #podcasts .date, #videos .lang-badge, #podcasts .lang-badge { padding-top: 0; }
+
+  ol.media-list .thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  #podcasts .thumb { aspect-ratio: 1; }
+  ol.media-list .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  ol.media-list .thumb.placeholder {
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  ol.media-list .thumb.playable::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(13, 17, 26, 0.22);
+    transition: background 0.18s ease;
+  }
+  ol.media-list .thumb.playable::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 22px;
+    height: 26px;
+    background: #fff;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    transform: translate(-40%, -50%);
+    transition: transform 0.18s ease;
+  }
+  ol.media-list li > a:hover .thumb.playable::before { background: rgba(13, 17, 26, 0.38); }
+  ol.media-list li > a:hover .thumb.playable::after { transform: translate(-40%, -50%) scale(1.15); }
+
+  /* Podcast rows: the title link covers the row, platform links sit above it */
+  ol.media-list .entry { position: relative; }
+  ol.media-list .entry a.title { color: inherit; }
+  ol.media-list .entry a.title::before { content: ''; position: absolute; inset: 0; }
+  ol.media-list .listen { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.4rem; font-size: 0.8rem; font-weight: 500; }
+  ol.media-list .listen a { position: relative; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  ol.media-list .listen a:hover { color: var(--ink); }
 
   /* Myths list — bilingual two-column pairing */
   ol.myths-list {
@@ -306,7 +361,7 @@
   }
 
   @media (max-width: 640px) {
-    ol.media-list a, ol.media-list .entry {
+    ol.media-list li > a, ol.media-list .entry {
       grid-template-columns: 1fr auto;
       gap: 0.6rem 1rem;
     }
@@ -315,7 +370,13 @@
       padding-top: 0;
       order: -1;
     }
-    nav.primary { gap: 0.9rem; font-size: 0.85rem; }
+    #videos ol.media-list li > a { grid-template-columns: 112px minmax(0, 1fr); }
+    #podcasts ol.media-list .entry { grid-template-columns: 72px minmax(0, 1fr); }
+    #videos ol.media-list li > a, #podcasts ol.media-list .entry { gap: 0.6rem 1rem; align-items: start; }
+    #videos .date, #podcasts .date { grid-area: 1 / 1 / 2 / 3; }
+    #videos .lang-badge, #podcasts .lang-badge { grid-area: 1 / 2; justify-self: end; }
+    header.site .bar { flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1rem; }
+    nav.primary { order: 1; width: 100%; margin: 0; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.85rem; white-space: nowrap; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -359,8 +420,8 @@
     <div class="wrap">
       <p class="eyebrow">Media</p>
       <h1 id="page-title">
-        <span data-lang="fr">Prises de parole, <span class="accent">écrits</span>.</span>
-        <span data-lang="en">Appearances, <span class="accent">in print</span>.</span>
+        <span data-lang="fr">Prises de parole <span class="accent">&amp; écrits</span></span>
+        <span data-lang="en">Appearances <span class="accent">&amp; writings</span></span>
       </h1>
       <p class="lead">
         <span data-lang="fr">Une sélection de conférences, podcasts, tribunes et essais — sur l'IA, la résilience numérique, l'open source et la construction d'entreprises.</span>
@@ -477,83 +538,232 @@
         </h2>
       </div>
       <ol class="media-list">
+        <li><a href="https://www.youtube.com/watch?v=z1t-bp9UC3E" target="_blank" rel="noopener">
+          <time class="date">2026·10</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-nvidia.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Meet the Startup: Probabl, by the creators of scikit-learn</span>
+            <div class="meta">NVIDIA — 2 min</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=FtU43CkEULo" target="_blank" rel="noopener">
+          <time class="date">2026·10</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-bpifrance.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Géo-économie de la puissance&nbsp;: la France est-elle une colonie numérique&nbsp;?</span>
+            <div class="meta">Bpifrance, Big 2026 — <span data-lang="fr">avec</span><span data-lang="en">with</span> Arnaud Caudoux (Bpifrance), Hélène Bringer (Thales / S3NS), Arno Pons (aDRI, Digital New Deal), Lionel Chaine (Bpifrance) · 1 h 06</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
         <li><a href="https://scai.sorbonne-universite.fr/news/intel-invitation" target="_blank" rel="noopener">
           <time class="date">2026·06</time>
+          <span class="thumb placeholder" aria-hidden="true">VivaTech</span>
           <div class="body">
             <span class="title">Diving into Innovation and Open Ecosystems with Intel</span>
-            <div class="meta">VivaTech 2026 — Intel panel (via Sorbonne SCAI)</div>
+            <div class="meta"><span data-lang="fr">VivaTech 2026 — table ronde Intel (via Sorbonne SCAI)</span><span data-lang="en">VivaTech 2026 — Intel panel (via Sorbonne SCAI)</span></div>
           </div>
           <span class="lang-badge">EN</span>
         </a></li>
 
-        <li><a href="https://pycon.de/archive/2026/speakers/TRD78B/" target="_blank" rel="noopener">
-          <time class="date">2026</time>
+        <li><a href="https://www.youtube.com/watch?v=1X43QLZjMso" target="_blank" rel="noopener">
+          <time class="date">2026·04</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-pycon.jpg" alt="" width="480" height="270" loading="lazy"></span>
           <div class="body">
-            <span class="title">Open-source business panel</span>
-            <div class="meta">PyCon DE &amp; PyData 2026 — avec Montani, Corlay, Hendorf</div>
+            <span class="title">Open Source as a Business — Models, Paths, and Practice</span>
+            <div class="meta"><span data-lang="fr">PyCon DE &amp; PyData 2026 — avec Ines Montani, Sylvain Corlay et Alexander CS Hendorf</span><span data-lang="en">PyCon DE &amp; PyData 2026 — with Ines Montani, Sylvain Corlay and Alexander CS Hendorf</span></div>
           </div>
           <span class="lang-badge">EN</span>
         </a></li>
 
-        <li><a href="https://pretalx.com/pydata-paris-2025/speaker/VZDDYE" target="_blank" rel="noopener">
+        <li><a href="https://www.youtube.com/watch?v=htrx-cXRJBY" target="_blank" rel="noopener">
+          <time class="date">2026·03</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-assemblee.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Le collectif EuroStack sur les dépendances et vulnérabilités numériques</span>
+            <div class="meta"><span data-lang="fr">Assemblée nationale, commission d'enquête</span><span data-lang="en">French National Assembly, committee of inquiry</span> — <span data-lang="fr">avec</span><span data-lang="en">with</span> Cristina Caffarra (EuroStack) · 1 h 24</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=VMOpvJei4hk" target="_blank" rel="noopener">
+          <time class="date">2026·03</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-backstage.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Backstage interview</span>
+            <div class="meta">PyData — 7 min</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=vC7KmdHolwg" target="_blank" rel="noopener">
+          <time class="date">2026·01</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-bsmart.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Ouvertarisme&nbsp;: repenser le numérique face à l'enfermement technologique</span>
+            <div class="meta">B SMART, Smart Tech — 10 min</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=jNgos_SbLwc" target="_blank" rel="noopener">
+          <time class="date">2025·12</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-adoptai.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Own Your Data-science and AI, or Lose Your Sovereignty</span>
+            <div class="meta">Adopt AI, Grand Palais — <span data-lang="fr">avec</span><span data-lang="en">with</span> Florence Benezit (Artefact), Sébastien Rousset (Naval Group), Édouard Guillaud (JEDI), Su Yang (BNP Paribas) · 27 min</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://www.dailymotion.com/video/x9ses8w" target="_blank" rel="noopener">
+          <time class="date">2025·10</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-bfm.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Probabl&nbsp;: 13 millions d'euros pour devenir une référence</span>
+            <div class="meta">BFM Business, Tech &amp; Co — Frédéric Simottel · 10 min</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=d2xQQItnMys" target="_blank" rel="noopener">
           <time class="date">2025·09</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-pydata.jpg" alt="" width="480" height="270" loading="lazy"></span>
           <div class="body">
-            <span class="title">Open-source Business — funding &amp; governance</span>
-            <div class="meta">PyData Paris 2025 — avec Sylvain Corlay</div>
+            <span class="title">Open-source Business</span>
+            <div class="meta"><span data-lang="fr">PyData Paris 2025 — avec Sylvain Corlay et Alexander CS Hendorf</span><span data-lang="en">PyData Paris 2025 — with Sylvain Corlay and Alexander CS Hendorf</span></div>
           </div>
           <span class="lang-badge">EN</span>
         </a></li>
 
-        <li><a href="https://pretalx.ow2.org/ow2con-2025/talk/LAF3YN" target="_blank" rel="noopener">
-          <time class="date">2025·06</time>
+        <li><a href="https://www.youtube.com/watch?v=_Gtj6de9dKA" target="_blank" rel="noopener">
+          <time class="date">2025·07</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-feuilleblanche.jpg" alt="" width="480" height="270" loading="lazy"></span>
           <div class="body">
-            <span class="title">Own your AI / Maîtrisez votre IA — keynote</span>
-            <div class="meta">OW2con'25, Paris — main stage, 30 min</div>
+            <span class="title">IA prédictive, open source, souveraineté&nbsp;: le combat de Yann Lechelle avec Probabl</span>
+            <div class="meta">FeuilleBlanche Média — 20 min</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=pjj_J3DBaHE" target="_blank" rel="noopener">
+          <time class="date">2025·06</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-ow2.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Own your AI — keynote</span>
+            <div class="meta">OW2con'25, Paris — 31 min</div>
           </div>
           <span class="lang-badge">EN · FR</span>
         </a></li>
 
+        <li><a href="https://www.youtube.com/watch?v=lDo11oJHOkE" target="_blank" rel="noopener">
+          <time class="date">2025·05</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-aicorner.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Europe vs États-Unis&nbsp;: la guerre économique de l'IA</span>
+            <div class="meta">AI Partners, AI Corner #10 — 42 min</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=iWt3rA297sA" target="_blank" rel="noopener">
+          <time class="date">2025·03</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-50day.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Le 50 Day 2025</span>
+            <div class="meta">50 Partners — 24 min</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://vimeo.com/1058630255" target="_blank" rel="noopener">
+          <time class="date">2025·02</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-fw.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Débrief du sommet de l'action sur l'IA — l'Europe face à ses contradictions</span>
+            <div class="meta">FrenchWeb Perspectives — Richard Menneveux · 57 min</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=6McuLo7nHlQ" target="_blank" rel="noopener">
+          <time class="date">2025·02</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-francedigitale.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Which business models for an AI world?</span>
+            <div class="meta">AI Action Summit, Business Day, Station F — <span data-lang="fr">avec</span><span data-lang="en">with</span> Meredith Whittaker (Signal), Jonas Andrulis (Aleph Alpha), Océane Herrero (Politico) · 28 min</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=MfzqgGMUBAE" target="_blank" rel="noopener">
+          <time class="date">2023·01</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-comptoir.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title"><span data-lang="fr">Entretien&nbsp;: IA générative, d'Appsfire à Scaleway</span><span data-lang="en">Interview: generative AI, from Appsfire to Scaleway</span></span>
+            <div class="meta">Comptoir IA — 49 min</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
         <li><a href="https://www.frenchweb.fr/le-club-fw-avec-pierre-poignant-yann-lechelle-et-alexandre-pachulski/435425" target="_blank" rel="noopener">
           <time class="date">2022·09</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-club.jpg" alt="" width="480" height="270" loading="lazy"></span>
           <div class="body">
             <span class="title">Le Club FW — scale-up en temps de crise</span>
-            <div class="meta">FrenchWeb TV — avec Pierre Poignant (Branded) et Alexandre Pachulski (Talentsoft)</div>
+            <div class="meta"><span data-lang="fr">FrenchWeb TV — avec Pierre Poignant et Alexandre Pachulski</span><span data-lang="en">FrenchWeb TV — with Pierre Poignant and Alexandre Pachulski</span></div>
           </div>
           <span class="lang-badge">FR</span>
         </a></li>
 
-        <li><a href="https://acteurspublics.fr/webtv/emissions/cyber-gov-tv/cloud-europeen-sommes-nous-a-la-hauteur-des-enjeux-de-souverainete" target="_blank" rel="noopener">
-          <time class="date">2022·06</time>
+        <li><a href="https://www.youtube.com/watch?v=FG50Xc5N_pM" target="_blank" rel="noopener">
+          <time class="date">2022·09</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-cto.jpg" alt="" width="480" height="270" loading="lazy"></span>
           <div class="body">
-            <span class="title">Cloud européen, sommes-nous à la hauteur des enjeux de souveraineté&nbsp;?</span>
-            <div class="meta">Acteurs Publics — Cyber Gov TV, Journée Cyber ép. 11</div>
-          </div>
-          <span class="lang-badge">FR</span>
-        </a></li>
-
-        <li><a href="https://www.servicesmobiles.fr/app/uploads/2020/06/GAIA-X-Programme.pdf" target="_blank" rel="noopener">
-          <time class="date">2020·06</time>
-          <div class="body">
-            <span class="title">GAIA-X: Enabler for Data- &amp; Infrastructure Ecosystems</span>
-            <div class="meta">GAIA-X — livestream, listed speaker</div>
+            <span class="title">Creating choice: Why multi cloud is here to stay</span>
+            <div class="meta">Scaleway — keynote, 14 min</div>
           </div>
           <span class="lang-badge">EN</span>
         </a></li>
 
         <li><a href="https://www.dailymotion.com/video/xa09ltk" target="_blank" rel="noopener">
-          <time class="date">—</time>
+          <time class="date">2022·06</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-sabatier.jpg" alt="" width="480" height="270" loading="lazy"></span>
           <div class="body">
-            <span class="title">Data sovereignty &amp; European cloud</span>
-            <div class="meta"><span data-lang="fr">Entretien avec Delphine Sabatier (Scaleway era)</span><span data-lang="en">Interview with Delphine Sabatier (Scaleway era)</span></div>
+            <span class="title">Data Sovereignty: Building a European Cloud</span>
+            <div class="meta"><span data-lang="fr">VivaTech 2022 — avec Delphine Sabatier</span><span data-lang="en">VivaTech 2022 — with Delphine Sabatier</span></div>
           </div>
           <span class="lang-badge">FR · EN</span>
         </a></li>
 
-        <li><a href="https://www.scaleway.com/en/cto-forum/" target="_blank" rel="noopener">
-          <time class="date">—</time>
+        <li><a href="https://acteurspublics.fr/webtv/emissions/cyber-gov-tv/cloud-europeen-sommes-nous-a-la-hauteur-des-enjeux-de-souverainete" target="_blank" rel="noopener">
+          <time class="date">2022·06</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-acteurs.jpg" alt="" width="480" height="270" loading="lazy"></span>
           <div class="body">
-            <span class="title">Your code, your choice — opening keynote</span>
-            <div class="meta"><span data-lang="fr">Scaleway CTO Forum — multicloud, replay sur YouTube Scaleway</span><span data-lang="en">Scaleway CTO Forum — multicloud, replay on the Scaleway YouTube channel</span></div>
+            <span class="title">Cloud européen, sommes-nous à la hauteur des enjeux de souveraineté&nbsp;?</span>
+            <div class="meta">Acteurs Publics — Cyber Gov TV, 3 min</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.youtube.com/watch?v=0XdTOeiWj9Y" target="_blank" rel="noopener">
+          <time class="date">2021·04</time>
+          <span class="thumb playable"><img src="/assets/thumbs/video-breakathon.jpg" alt="" width="480" height="270" loading="lazy"></span>
+          <div class="body">
+            <span class="title">Breakathon — introductory keynote</span>
+            <div class="meta"><span data-lang="fr">Scaleway — avec Arnaud de Bermingham, 6 min</span><span data-lang="en">Scaleway — with Arnaud de Bermingham, 6 min</span></div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://www.servicesmobiles.fr/app/uploads/2020/06/GAIA-X-Programme.pdf" target="_blank" rel="noopener">
+          <time class="date">2020·06</time>
+          <span class="thumb placeholder" aria-hidden="true">GAIA-X</span>
+          <div class="body">
+            <span class="title">GAIA-X: Enabler for Data- &amp; Infrastructure Ecosystems</span>
+            <div class="meta"><span data-lang="fr">GAIA-X — intervenant, programme en PDF</span><span data-lang="en">GAIA-X — speaker, programme as PDF</span></div>
           </div>
           <span class="lang-badge">EN</span>
         </a></li>
@@ -572,104 +782,113 @@
         </h2>
       </div>
       <ol class="media-list">
-        <li><a href="https://open.spotify.com/show/5ZdVWjo3QIdEOpGdcb8HPP" target="_blank" rel="noopener">
+        <li><div class="entry">
           <time class="date">2026·12</time>
+          <span class="thumb"><img src="/assets/thumbs/podcast-echos.jpg" alt="" width="240" height="240" loading="lazy"></span>
           <div class="body">
-            <span class="title">L'open source, levier d'émancipation pour l'Europe&nbsp;?</span>
+            <a class="title" href="https://open.spotify.com/episode/4e6BQh2pnaVpWDZVBN752C" target="_blank" rel="noopener">L'open source, levier d'émancipation pour l'Europe&nbsp;?</a>
             <div class="meta">Les Echos de l'IA #126 — Samir Touzani</div>
+            <div class="listen"><a href="https://open.spotify.com/episode/4e6BQh2pnaVpWDZVBN752C" target="_blank" rel="noopener">Spotify</a><a href="https://podcasts.apple.com/fr/podcast/id1340227916?i=1000806908413" target="_blank" rel="noopener">Apple Podcasts</a></div>
           </div>
           <span class="lang-badge">FR</span>
-        </a></li>
+        </div></li>
 
-        <li><a href="https://podcasts.apple.com/fr/podcast/changement-d%C3%A9poque-en-cours/id1736927293" target="_blank" rel="noopener">
+        <li><div class="entry">
           <time class="date">2026·11</time>
+          <span class="thumb"><img src="/assets/thumbs/podcast-epoque.jpg" alt="" width="240" height="240" loading="lazy"></span>
           <div class="body">
-            <span class="title">Commercial B2B et bien commun — Probabl</span>
-            <div class="meta">Changement d'époque en cours (Converteo / Majelan) — Laurent Nicolas-Guennoc &amp; Lila Meghraoua</div>
+            <a class="title" href="https://shows.acast.com/changement-depoque-en-cours/episodes/probablai" target="_blank" rel="noopener">L'IA qui a conquis 5 milliards de machines</a>
+            <div class="meta">Changement d'époque en cours — Laurent Nicolas-Guennoc &amp; Lila Meghraoua</div>
+            <div class="listen"><a href="https://podcasts.apple.com/fr/podcast/id1736927293?i=1000800635453" target="_blank" rel="noopener">Apple Podcasts</a></div>
           </div>
           <span class="lang-badge">FR</span>
-        </a></li>
+        </div></li>
 
-        <li><a href="https://thebusinessofopensource.transistor.fm/episodes/the-value-of-code-is-dropping-to-zero-with-yann-lechelle" target="_blank" rel="noopener">
+        <li><div class="entry">
           <time class="date">2026·06</time>
+          <span class="thumb"><img src="/assets/thumbs/podcast-bos.jpg" alt="" width="240" height="240" loading="lazy"></span>
           <div class="body">
-            <span class="title">The Value of Code is Dropping to Zero</span>
+            <a class="title" href="https://thebusinessofopensource.transistor.fm/episodes/the-value-of-code-is-dropping-to-zero-with-yann-lechelle" target="_blank" rel="noopener">The Value of Code is Dropping to Zero</a>
             <div class="meta">The Business of Open Source — Emily Omier</div>
+            <div class="listen"><a href="https://podcasts.apple.com/fr/podcast/id1514646781?i=1000772806446" target="_blank" rel="noopener">Apple Podcasts</a></div>
           </div>
           <span class="lang-badge">EN</span>
-        </a></li>
+        </div></li>
 
-        <li><a href="https://podcasts.apple.com/podcast/id1753622802" target="_blank" rel="noopener">
-          <time class="date">2025·12</time>
+        <li><div class="entry">
+          <time class="date">2025·11</time>
+          <span class="thumb"><img src="/assets/thumbs/podcast-data.jpg" alt="" width="240" height="240" loading="lazy"></span>
           <div class="body">
-            <span class="title">#15 — Probabl &amp; ex-Scaleway</span>
-            <div class="meta">Startup Tribune / Data Tribune — Margaux Wehr &amp; Louis Abraham</div>
+            <a class="title" href="https://founders-tribune.libsyn.com/15-yann-lechelle-cofounder-of-probabl-former-ceo-of-scaleaway" target="_blank" rel="noopener">#15 — Probabl &amp; ex-Scaleway</a>
+            <div class="meta">Data Tribune — Margaux Wehr &amp; Louis Abraham</div>
+            <div class="listen"><a href="https://podcasts.apple.com/fr/podcast/id1753622802?i=1000738218494" target="_blank" rel="noopener">Apple Podcasts</a></div>
           </div>
-          <span class="lang-badge">EN · FR</span>
-        </a></li>
+          <span class="lang-badge">EN</span>
+        </div></li>
 
-        <li><a href="https://www.frenchweb.fr/debrief-du-sommet-de-laction-sur-lia-avec-yann-lechelle-leurope-face-a-ses-contradictions/451578" target="_blank" rel="noopener">
-          <time class="date">2025·02</time>
-          <div class="body">
-            <span class="title">Débrief du sommet de l'action sur l'IA — l'Europe face à ses contradictions</span>
-            <div class="meta">FW Perspectives / Le Club FrenchWeb — Richard Menneveux</div>
-          </div>
-          <span class="lang-badge">FR</span>
-        </a></li>
-
-        <li><a href="https://changelog.com/practicalai/296" target="_blank" rel="noopener">
+        <li><div class="entry">
           <time class="date">2024·11</time>
+          <span class="thumb"><img src="/assets/thumbs/podcast-practical.jpg" alt="" width="240" height="240" loading="lazy"></span>
           <div class="body">
-            <span class="title">scikit-learn &amp; data science you own</span>
-            <div class="meta">Practical AI #296 (Changelog) — avec Guillaume Lemaitre · host : Daniel Whitenack &amp; Chris Benson</div>
+            <a class="title" href="https://changelog.com/practicalai/296" target="_blank" rel="noopener">scikit-learn &amp; data science you own</a>
+            <div class="meta"><span data-lang="fr">Practical AI #296 — avec Guillaume Lemaitre · Daniel Whitenack &amp; Chris Benson</span><span data-lang="en">Practical AI #296 — with Guillaume Lemaitre · Daniel Whitenack &amp; Chris Benson</span></div>
+            <div class="listen"><a href="https://podcasts.apple.com/fr/podcast/id1406537385?i=1000677529932" target="_blank" rel="noopener">Apple Podcasts</a></div>
           </div>
           <span class="lang-badge">EN</span>
-        </a></li>
+        </div></li>
 
-        <li><a href="https://the-selected-podcast.simplecast.com/episodes/yann-lechelle-WDZMSN_k" target="_blank" rel="noopener">
-          <time class="date">2024·09</time>
+        <li><div class="entry">
+          <time class="date">2023·09</time>
+          <span class="thumb"><img src="/assets/thumbs/podcast-sesamers.jpg" alt="" width="240" height="240" loading="lazy"></span>
           <div class="body">
-            <span class="title">Probabl, European tech sovereignty, open-source AI</span>
-            <div class="meta">Selected — The Sesamers Podcast — Dan Taylor &amp; Ben Costantini (enregistré au France Digitale Day)</div>
+            <a class="title" href="https://the-selected-podcast.simplecast.com/episodes/yann-lechelle-WDZMSN_k" target="_blank" rel="noopener">Yann Lechelle — the birth of Probabl</a>
+            <div class="meta">Selected, The Sesamers Podcast — Dan Taylor &amp; Ben Costantini</div>
+            <div class="listen"><a href="https://podcasts.apple.com/fr/podcast/id1537236758?i=1000629523276" target="_blank" rel="noopener">Apple Podcasts</a></div>
           </div>
           <span class="lang-badge">EN</span>
-        </a></li>
+        </div></li>
 
-        <li><a href="https://player.fm/1BMDDzh" target="_blank" rel="noopener">
-          <time class="date">2022</time>
+        <li><div class="entry">
+          <time class="date">2022·02</time>
+          <span class="thumb"><img src="/assets/thumbs/podcast-ftlondon.jpg" alt="" width="240" height="240" loading="lazy"></span>
           <div class="body">
-            <span class="title">Scaleway's view on datacenter sustainability</span>
-            <div class="meta">French Tech News — Chris O'Brien &amp; Ethan Pierse (enregistré au France Digitale Day)</div>
-          </div>
-          <span class="lang-badge">EN</span>
-        </a></li>
-
-        <li><a href="https://podcasts.apple.com/is/podcast/french-tech-podcast-london/id1518666796" target="_blank" rel="noopener">
-          <time class="date">2021</time>
-          <div class="body">
-            <span class="title">CEO of Scaleway — the cloud that makes sense</span>
+            <a class="title" href="https://open.spotify.com/episode/3pL2Q7OrfWT11YHXEp7Bp2" target="_blank" rel="noopener">The cloud that makes sense</a>
             <div class="meta">French Tech Podcast — London</div>
+            <div class="listen"><a href="https://open.spotify.com/episode/3pL2Q7OrfWT11YHXEp7Bp2" target="_blank" rel="noopener">Spotify</a><a href="https://podcasts.apple.com/fr/podcast/id1518666796?i=1000550720993" target="_blank" rel="noopener">Apple Podcasts</a></div>
           </div>
           <span class="lang-badge">EN</span>
-        </a></li>
+        </div></li>
 
-        <li><a href="https://www.frenchweb.fr/decode-exit-yann-lechelle-decode-lacquisition-de-snips-par-sonos/385603" target="_blank" rel="noopener">
-          <time class="date">2020</time>
+        <li><div class="entry">
+          <time class="date">2021·09</time>
+          <span class="thumb"><img src="/assets/thumbs/podcast-ftn.jpg" alt="" width="240" height="240" loading="lazy"></span>
           <div class="body">
-            <span class="title">Décode l'acquisition de Snips par Sonos</span>
-            <div class="meta">DECODE Exit (FrenchWeb) — Stefan Lechere &amp; Richard Menneveux</div>
+            <a class="title" href="https://open.spotify.com/episode/6MTJfEqbipytzlq3awO2I0" target="_blank" rel="noopener">Interview at France Digitale Day</a>
+            <div class="meta">French Tech News — Chris O'Brien &amp; Ethan Pierse</div>
+            <div class="listen"><a href="https://open.spotify.com/episode/6MTJfEqbipytzlq3awO2I0" target="_blank" rel="noopener">Spotify</a><a href="https://podcasts.apple.com/fr/podcast/id1554877859?i=1000538638166" target="_blank" rel="noopener">Apple Podcasts</a></div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </div></li>
+
+        <li><div class="entry">
+          <time class="date">2019·11</time>
+          <span class="thumb"><img src="/assets/thumbs/podcast-decode.jpg" alt="" width="240" height="240" loading="lazy"></span>
+          <div class="body">
+            <a class="title" href="https://www.frenchweb.fr/decode-exit-yann-lechelle-decode-lacquisition-de-snips-par-sonos/385603" target="_blank" rel="noopener">Décode l'acquisition de Snips par Sonos</a>
+            <div class="meta">DECODE Exit, FrenchWeb — Stefan Lechere &amp; Richard Menneveux</div>
           </div>
           <span class="lang-badge">FR</span>
-        </a></li>
+        </div></li>
 
-        <li><a href="https://kanesimms.substack.com/p/all-about-snips-with-yann-lachelle-b8f" target="_blank" rel="noopener">
+        <li><div class="entry">
           <time class="date">2018·09</time>
+          <span class="thumb"><img src="/assets/thumbs/podcast-vux.jpg" alt="" width="240" height="240" loading="lazy"></span>
           <div class="body">
-            <span class="title">All about Snips — privacy-first voice AI</span>
+            <a class="title" href="https://kanesimms.substack.com/p/all-about-snips-with-yann-lachelle-b8f" target="_blank" rel="noopener">All about Snips — privacy-first voice AI</a>
             <div class="meta">VUX World — Kane Simms</div>
           </div>
           <span class="lang-badge">EN</span>
-        </a></li>
+        </div></li>
       </ol>
     </div>
   </section>
@@ -685,11 +904,11 @@
         </h2>
       </div>
       <ol class="media-list">
-        <li><a href="https://www.journaldunet.com/web-tech/1545827-numerique-sortir-de-la-souverainete-pour-passer-a-la-resilience/" target="_blank" rel="noopener">
-          <time class="date">2026</time>
+        <li><a href="https://www.lesechos.fr/auteur/yann-lechelle" target="_blank" rel="noopener">
+          <time class="date">—</time>
           <div class="body">
-            <span class="title">Numérique&nbsp;: sortir de la souveraineté pour passer à la résilience</span>
-            <div class="meta">Journal du Net — cosigné avec David Djaïz et Jean-Noël de Galzain</div>
+            <span class="title"><span data-lang="fr">Mes tribunes dans Les Echos</span><span data-lang="en">My op-eds in Les Echos</span></span>
+            <div class="meta"><span data-lang="fr">Les Echos — page auteur</span><span data-lang="en">Les Echos — author page</span></div>
           </div>
           <span class="lang-badge">FR</span>
         </a></li>
@@ -699,15 +918,6 @@
           <div class="body">
             <span class="title">Souveraineté numérique&nbsp;: l'Europe doit proposer une approche incisive et pragmatique</span>
             <div class="meta">La Tribune — cosigné avec Cristina Caffarra et Stefane Fermigier</div>
-          </div>
-          <span class="lang-badge">FR</span>
-        </a></li>
-
-        <li><a href="https://www.maddyness.com/2025/04/30/donnees-personnelles-lia-ne-doit-pas-trahir-notre-confiance/" target="_blank" rel="noopener">
-          <time class="date">2025·04</time>
-          <div class="body">
-            <span class="title">Données personnelles&nbsp;: l'IA ne doit pas trahir notre confiance</span>
-            <div class="meta">Maddyness — Tribune</div>
           </div>
           <span class="lang-badge">FR</span>
         </a></li>
@@ -740,7 +950,7 @@
         </a></li>
 
         <li><a href="https://www.frenchweb.fr/tribune-lettre-ouverte-aux-decacornes-et-centaures-de-demain/435682" target="_blank" rel="noopener">
-          <time class="date">2022</time>
+          <time class="date">2022·09</time>
           <div class="body">
             <span class="title">Lettre ouverte aux décacornes et centaures de demain</span>
             <div class="meta">FrenchWeb — Tribune (Scaleway)</div>
@@ -752,9 +962,18 @@
           <time class="date">2021</time>
           <div class="body">
             <span class="title">Il est temps de renforcer la souveraineté de nos données en Europe — Lettre ouverte aux institutions de l'UE</span>
-            <div class="meta">Scaleway — Lettre ouverte · <a href="https://www.scaleway.com/en/news/it-is-time-to-strengthen-our-eu-data-sovereignty-open-letter-to-eu-institutions/" target="_blank" rel="noopener">EN version</a></div>
+            <div class="meta">Scaleway — Lettre ouverte</div>
           </div>
-          <span class="lang-badge">FR · EN</span>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.scaleway.com/en/news/it-is-time-to-strengthen-our-eu-data-sovereignty-open-letter-to-eu-institutions/" target="_blank" rel="noopener">
+          <time class="date">2021</time>
+          <div class="body">
+            <span class="title">It is time to strengthen our EU data sovereignty — Open letter to EU institutions</span>
+            <div class="meta">Scaleway — Open letter</div>
+          </div>
+          <span class="lang-badge">EN</span>
         </a></li>
 
         <li><a href="/assets/tribune-lopinion-2014.pdf" target="_blank" rel="noopener">
@@ -780,6 +999,15 @@
         </h2>
       </div>
       <ol class="media-list">
+        <li><a href="https://medium.com/probabl/the-enterprise-case-for-ai-bill-of-materials-understanding-ai-ownership-risk-and-control-a53f6ec66287" target="_blank" rel="noopener">
+          <time class="date">2026·04</time>
+          <div class="body">
+            <span class="title">The Enterprise Case for AI Bills of Materials — AI Ownership, Risk and Control</span>
+            <div class="meta">Probabl — cosigné avec Daniel Whitenack</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
         <li><a href="https://ylechelle.medium.com/tariffs-saas-and-open-source-towards-a-new-technological-decoupling-0b2f6ab75103" target="_blank" rel="noopener">
           <time class="date">2025·04</time>
           <div class="body">
@@ -794,15 +1022,6 @@
           <div class="body">
             <span class="title">Google vs. Apple — on soft skills and drinking the Kool-Aid</span>
             <div class="meta">ylechelle.medium.com</div>
-          </div>
-          <span class="lang-badge">EN</span>
-        </a></li>
-
-        <li><a href="https://medium.com/probabl/the-enterprise-case-for-ai-bill-of-materials-understanding-ai-ownership-risk-and-control-a53f6ec66287" target="_blank" rel="noopener">
-          <time class="date">2024</time>
-          <div class="body">
-            <span class="title">The Enterprise Case for AI Bills of Materials — AI Ownership, Risk and Control</span>
-            <div class="meta">Probabl — cosigné avec Daniel Whitenack</div>
           </div>
           <span class="lang-badge">EN</span>
         </a></li>
@@ -916,7 +1135,7 @@
         </a></li>
 
         <li><a href="https://ylechelle.medium.com/crowdsourcing-my-next-move-serendipity-friends-and-free-will-c9e48800c434" target="_blank" rel="noopener">
-          <time class="date">—</time>
+          <time class="date">2015·03</time>
           <div class="body">
             <span class="title">Crowdsourcing my next move — serendipity, friends and free will</span>
             <div class="meta">ylechelle.medium.com</div>

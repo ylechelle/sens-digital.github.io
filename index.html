@@ -320,7 +320,8 @@
 
   /* Mobile nav: collapse some links */
   @media (max-width: 640px) {
-    nav.primary { gap: 0.9rem; font-size: 0.85rem; }
+    header.site .bar { flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1rem; }
+    nav.primary { order: 1; width: 100%; margin: 0; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.85rem; white-space: nowrap; }
     nav.primary a.optional { display: none; }
   }
 </style>
