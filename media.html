@@ -236,6 +236,75 @@
     margin-left: 0.5rem;
   }
 
+  /* Myths list — bilingual two-column pairing */
+  ol.myths-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+  ol.myths-list > li {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.25rem 2rem;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  ol.myths-list .num {
+    color: var(--accent-mid);
+    font-weight: 700;
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    padding-top: 0.15rem;
+  }
+  ol.myths-list a {
+    display: block;
+    color: var(--ink);
+  }
+  ol.myths-list .lbl {
+    display: block;
+    color: var(--muted);
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 0.45rem;
+  }
+  ol.myths-list .myth {
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.4;
+    display: inline;
+  }
+  ol.myths-list .myth::after {
+    content: ' ↗';
+    color: var(--accent-mid);
+    font-weight: 600;
+    font-size: 0.85em;
+    opacity: 0.55;
+    margin-left: 0.15rem;
+    transition: opacity 0.15s ease, color 0.15s ease;
+  }
+  ol.myths-list a:hover .myth { color: var(--accent); }
+  ol.myths-list a:hover .myth::after { opacity: 1; color: var(--accent); }
+  ol.myths-list .pub {
+    display: block;
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 0.35rem;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 640px) {
+    ol.myths-list > li {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      padding: 1.1rem 0;
+    }
+    ol.myths-list .num { padding-top: 0; }
+  }
+
   @media (max-width: 640px) {
     ol.media-list a, ol.media-list .entry {
       grid-template-columns: 1fr auto;
@@ -300,11 +369,108 @@
     </div>
   </section>
 
+  <!-- MYTHS -->
+  <section class="cat" id="myths" aria-labelledby="myths-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num"><b>01</b> <span data-lang="fr">Mythes débunkés</span><span data-lang="en">Myths debunked</span></p>
+        <h2 id="myths-title">
+          <span data-lang="fr">Les mythes de l'IA et de la tech.</span>
+          <span data-lang="en">The myths of AI and tech.</span>
+        </h2>
+      </div>
+      <p class="lead" style="max-width:62ch;margin:0 0 1.5rem;">
+        <span data-lang="fr">Une série en cours, publiée d'abord en français sur Maddyness, puis en anglais sur Medium.</span>
+        <span data-lang="en">An ongoing series, first published in French on Maddyness, then in English on Medium.</span>
+      </p>
+      <ol class="myths-list">
+        <li>
+          <span class="num">01</span>
+          <a href="https://www.maddyness.com/2026/03/24/les-mythes-de-lia-et-de-la-tech-debunk-1-lopen-source-est-peu-fiable/" target="_blank" rel="noopener">
+            <span class="lbl">FR · Maddyness</span>
+            <span class="myth">«&nbsp;L'open source est peu fiable&nbsp;»</span>
+            <span class="pub">24 mars 2026</span>
+          </a>
+          <a href="https://ylechelle.medium.com/myth-1-open-source-is-unreliable-7a7b21c241f7" target="_blank" rel="noopener">
+            <span class="lbl">EN · Medium</span>
+            <span class="myth">"Open source is unreliable"</span>
+            <span class="pub">ylechelle.medium.com</span>
+          </a>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <a href="https://www.maddyness.com/2026/05/12/les-agents-ia-vont-orchestrer-le-si-sans-friction/" target="_blank" rel="noopener">
+            <span class="lbl">FR · Maddyness</span>
+            <span class="myth">«&nbsp;Les agents IA vont orchestrer le SI sans friction&nbsp;»</span>
+            <span class="pub">12 mai 2026</span>
+          </a>
+          <a href="https://ylechelle.medium.com/myth-2-ai-agents-will-orchestrate-it-systems-without-friction-ad7ba4435e8f" target="_blank" rel="noopener">
+            <span class="lbl">EN · Medium</span>
+            <span class="myth">"AI agents will orchestrate IT systems without friction"</span>
+            <span class="pub">ylechelle.medium.com</span>
+          </a>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <a href="https://www.maddyness.com/2026/05/20/ia-developpeurs-juniors-remplacement/" target="_blank" rel="noopener">
+            <span class="lbl">FR · Maddyness</span>
+            <span class="myth">«&nbsp;L'IA va remplacer les développeurs juniors dès 2026&nbsp;»</span>
+            <span class="pub">20 mai 2026</span>
+          </a>
+          <a href="https://ylechelle.medium.com/myth-3-ai-will-replace-junior-developers-by-2026-0316497ab0cd" target="_blank" rel="noopener">
+            <span class="lbl">EN · Medium</span>
+            <span class="myth">"AI will replace junior developers by 2026"</span>
+            <span class="pub">ylechelle.medium.com</span>
+          </a>
+        </li>
+        <li>
+          <span class="num">04</span>
+          <a href="https://www.maddyness.com/2026/06/18/les-mythes-de-lia-et-de-la-tech-debunk-4-plus-gros-modele-meilleurs-resultats/" target="_blank" rel="noopener">
+            <span class="lbl">FR · Maddyness</span>
+            <span class="myth">«&nbsp;Plus gros modèle = meilleurs résultats&nbsp;»</span>
+            <span class="pub">18 juin 2026</span>
+          </a>
+          <a href="https://ylechelle.medium.com/myth-4-bigger-model-better-results-bf163ec3306a" target="_blank" rel="noopener">
+            <span class="lbl">EN · Medium</span>
+            <span class="myth">"Bigger model = better results"</span>
+            <span class="pub">ylechelle.medium.com</span>
+          </a>
+        </li>
+        <li>
+          <span class="num">05</span>
+          <a href="https://www.maddyness.com/2026/10/08/mythes-ia-debunk-5-ia-tabulaire/" target="_blank" rel="noopener">
+            <span class="lbl">FR · Maddyness</span>
+            <span class="myth">«&nbsp;L'IA en entreprise, c'est l'IA générative&nbsp;»</span>
+            <span class="pub">8 octobre 2026</span>
+          </a>
+          <a href="https://ylechelle.medium.com/myth-5-enterprise-ai-means-generative-ai-30962fb0c400" target="_blank" rel="noopener">
+            <span class="lbl">EN · Medium</span>
+            <span class="myth">"Enterprise AI means generative AI"</span>
+            <span class="pub">ylechelle.medium.com</span>
+          </a>
+        </li>
+        <li>
+          <span class="num">06</span>
+          <a href="https://www.maddyness.com/2026/12/02/data-centers-decentralises-modele-hyperscale/" target="_blank" rel="noopener">
+            <span class="lbl">FR · Maddyness</span>
+            <span class="myth">«&nbsp;Les méga data centers sont l'avenir du calcul et du stockage&nbsp;»</span>
+            <span class="pub">2 décembre 2026</span>
+          </a>
+          <a href="https://ylechelle.medium.com/myth-6-mega-data-centers-are-the-future-of-computing-and-storage-e996f854beb9" target="_blank" rel="noopener">
+            <span class="lbl">EN · Medium</span>
+            <span class="myth">"Mega data centers are the future of computing and storage"</span>
+            <span class="pub">ylechelle.medium.com</span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <!-- VIDEOS -->
   <section class="cat" id="videos" aria-labelledby="videos-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="section-num"><b>01</b> <span data-lang="fr">Vidéos</span><span data-lang="en">Videos</span></p>
+        <p class="section-num"><b>02</b> <span data-lang="fr">Vidéos</span><span data-lang="en">Videos</span></p>
         <h2 id="videos-title">
           <span data-lang="fr">Sur scène, à la caméra.</span>
           <span data-lang="en">On stage, on camera.</span>
@@ -399,7 +565,7 @@
   <section class="cat" id="podcasts" aria-labelledby="podcasts-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="section-num"><b>02</b> <span data-lang="fr">Podcasts</span><span data-lang="en">Podcasts</span></p>
+        <p class="section-num"><b>03</b> <span data-lang="fr">Podcasts</span><span data-lang="en">Podcasts</span></p>
         <h2 id="podcasts-title">
           <span data-lang="fr">En conversation.</span>
           <span data-lang="en">In conversation.</span>
@@ -512,49 +678,13 @@
   <section class="cat" id="tribunes" aria-labelledby="tribunes-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="section-num"><b>03</b> <span data-lang="fr">Tribunes</span><span data-lang="en">Op-eds</span></p>
+        <p class="section-num"><b>04</b> <span data-lang="fr">Tribunes</span><span data-lang="en">Op-eds</span></p>
         <h2 id="tribunes-title">
           <span data-lang="fr">Dans la presse.</span>
           <span data-lang="en">In print.</span>
         </h2>
       </div>
       <ol class="media-list">
-        <li><a href="https://www.maddyness.com/category/tribunes/" target="_blank" rel="noopener">
-          <time class="date">2026·06</time>
-          <div class="body">
-            <span class="title">Pourquoi l'intelligence artificielle ne remplacera jamais le médecin</span>
-            <div class="meta">Maddyness — Tribunes</div>
-          </div>
-          <span class="lang-badge">FR</span>
-        </a></li>
-
-        <li><a href="https://www.maddyness.com/tribunes-ia" target="_blank" rel="noopener">
-          <time class="date">2026·05</time>
-          <div class="body">
-            <span class="title">L'ascenseur social est en panne. L'IA pourrait le relancer.</span>
-            <div class="meta">Maddyness — Tribunes IA</div>
-          </div>
-          <span class="lang-badge">FR</span>
-        </a></li>
-
-        <li><a href="https://www.maddyness.com/tribunes-ia" target="_blank" rel="noopener">
-          <time class="date">2026·05</time>
-          <div class="body">
-            <span class="title">OpenClaw, keep calm and carry on</span>
-            <div class="meta">Maddyness — Tribunes IA</div>
-          </div>
-          <span class="lang-badge">FR</span>
-        </a></li>
-
-        <li><a href="https://www.maddyness.com/2026/03/27/lia-ne-tue-pas-le-saas-mais-seuls-ceux-qui-se-transforment-en-profiteront/" target="_blank" rel="noopener">
-          <time class="date">2026·03</time>
-          <div class="body">
-            <span class="title">L'IA ne tue pas le SaaS, mais seuls ceux qui se transforment en profiteront</span>
-            <div class="meta">Maddyness — Tribunes</div>
-          </div>
-          <span class="lang-badge">FR</span>
-        </a></li>
-
         <li><a href="https://www.journaldunet.com/web-tech/1545827-numerique-sortir-de-la-souverainete-pour-passer-a-la-resilience/" target="_blank" rel="noopener">
           <time class="date">2026</time>
           <div class="body">
@@ -569,6 +699,24 @@
           <div class="body">
             <span class="title">Souveraineté numérique&nbsp;: l'Europe doit proposer une approche incisive et pragmatique</span>
             <div class="meta">La Tribune — cosigné avec Cristina Caffarra et Stefane Fermigier</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.maddyness.com/2025/04/30/donnees-personnelles-lia-ne-doit-pas-trahir-notre-confiance/" target="_blank" rel="noopener">
+          <time class="date">2025·04</time>
+          <div class="body">
+            <span class="title">Données personnelles&nbsp;: l'IA ne doit pas trahir notre confiance</span>
+            <div class="meta">Maddyness — Tribune</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.maddyness.com/2025/04/28/maitriser-lia-cest-refuser-le-mythe-dun-travail-sans-effort/" target="_blank" rel="noopener">
+          <time class="date">2025·04</time>
+          <div class="body">
+            <span class="title">Maîtriser l'IA, c'est refuser le mythe d'un travail sans effort</span>
+            <div class="meta">Maddyness — Tribune</div>
           </div>
           <span class="lang-badge">FR</span>
         </a></li>
@@ -608,6 +756,15 @@
           </div>
           <span class="lang-badge">FR · EN</span>
         </a></li>
+
+        <li><a href="/assets/tribune-lopinion-2014.pdf" target="_blank" rel="noopener">
+          <time class="date">2014·06</time>
+          <div class="body">
+            <span class="title">Les leçons israéliennes pour débloquer les énergies du numérique en France</span>
+            <div class="meta">L'Opinion — La fabrique de l'Opinion, L'invité du 14 Bassano · vendredi 20 et samedi 21 juin 2014 · PDF</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
       </ol>
     </div>
   </section>
@@ -616,7 +773,7 @@
   <section class="cat" id="essays" aria-labelledby="essays-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="section-num"><b>04</b> Medium</p>
+        <p class="section-num"><b>05</b> Medium</p>
         <h2 id="essays-title">
           <span data-lang="fr">Essais long format.</span>
           <span data-lang="en">Long-form essays.</span>
@@ -659,6 +816,15 @@
           <span class="lang-badge">EN</span>
         </a></li>
 
+        <li><a href="https://ylechelle.medium.com/how-i-made-my-20-years-old-self-redundant-in-under-60-seconds-30-years-after-4f033527d466" target="_blank" rel="noopener">
+          <time class="date">2023</time>
+          <div class="body">
+            <span class="title">How I made my 20 years old self redundant in under 60 seconds, 30 years after</span>
+            <div class="meta">ylechelle.medium.com</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
         <li><a href="https://ylechelle.medium.com/discovering-future-proof-inc-8abae24d702b" target="_blank" rel="noopener">
           <time class="date">2023·01</time>
           <div class="body">
@@ -691,6 +857,15 @@
           <div class="body">
             <span class="title">The cloud is dead, long live the multicloud!</span>
             <div class="meta">Scaleway</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://medium.com/swlh/understanding-the-geopolitics-of-technological-ecosystems-a7639088a590" target="_blank" rel="noopener">
+          <time class="date">2019·09</time>
+          <div class="body">
+            <span class="title">Understanding the geopolitics of technological ecosystems</span>
+            <div class="meta">The Startup (Medium)</div>
           </div>
           <span class="lang-badge">EN</span>
         </a></li>
@@ -735,6 +910,15 @@
           <time class="date">2015</time>
           <div class="body">
             <span class="title">In France, there's a new word: GAFA</span>
+            <div class="meta">ylechelle.medium.com</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://ylechelle.medium.com/crowdsourcing-my-next-move-serendipity-friends-and-free-will-c9e48800c434" target="_blank" rel="noopener">
+          <time class="date">—</time>
+          <div class="body">
+            <span class="title">Crowdsourcing my next move — serendipity, friends and free will</span>
             <div class="meta">ylechelle.medium.com</div>
           </div>
           <span class="lang-badge">EN</span>
