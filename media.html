@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media — Sens Digital</title>
+
+<meta name="description" data-lang="fr" content="Interventions vidéo, podcasts, tribunes et essais de Yann Lechelle.">
+<meta name="description" data-lang="en" content="Yann Lechelle — videos, podcast appearances, op-eds and essays.">
+
+<link rel="alternate" hreflang="fr" href="https://sens-digital.fr/media.html">
+<link rel="alternate" hreflang="en" href="https://sens-digital.fr/media.html">
+<link rel="canonical" href="https://sens-digital.fr/media.html">
+
+<meta property="og:title" content="Media — Sens Digital">
+<meta property="og:description" content="Yann Lechelle — videos, podcasts, op-eds and essays.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sens-digital.fr/media.html">
+<meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/8/8f/2017-06_-_Dark_BG_-_Yann_Lechelle.jpg">
+
+<link rel="icon" type="image/png" href="hand.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #f5f6f9;
+    --ink: #0d111a;
+    --muted: #6a7388;
+    --rule: #e2e5ec;
+    --accent: #5a6a85;
+    --accent-mid: #8b9bb2;
+    --accent-soft: #a3b7d1;
+    --max: 1100px;
+    --pad: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, ui-sans-serif, sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: var(--ink); text-decoration: none; }
+  a:hover { color: var(--accent); }
+
+  html[lang="fr"] [data-lang="en"] { display: none; }
+  html[lang="en"] [data-lang="fr"] { display: none; }
+
+  /* Header */
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0.9rem var(--pad);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .wordmark { display: inline-flex; align-items: center; line-height: 0; }
+  .wordmark img {
+    height: 28px;
+    width: auto;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    display: block;
+  }
+  nav.primary {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    font-size: 0.92rem;
+  }
+  nav.primary a { color: var(--muted); font-weight: 500; }
+  nav.primary a:hover { color: var(--ink); }
+  nav.primary a.here { color: var(--ink); }
+  .lang {
+    border: 1px solid var(--rule);
+    background: transparent;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .lang:hover { border-color: var(--ink); }
+  .lang .active { color: var(--accent); }
+  .ext::after { content: ' ↗'; color: var(--accent); font-weight: 700; }
+
+  /* Page hero */
+  .page-hero {
+    padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(2rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.74rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0 0 1rem;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5.5vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    margin: 0 0 1.2rem;
+  }
+  h1 .accent { color: var(--accent); }
+  .lead {
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    line-height: 1.55;
+    max-width: 48ch;
+    color: #2a2a28;
+    margin: 0;
+  }
+
+  /* Sections */
+  section.cat { padding: clamp(3.5rem, 7vw, 5.5rem) 0; border-bottom: 1px solid var(--rule); }
+  section.cat:last-of-type { border-bottom: none; }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  @media (min-width: 820px) {
+    .section-head { grid-template-columns: 12rem 1fr; gap: 3rem; align-items: baseline; }
+  }
+  .section-num {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0;
+  }
+  .section-num b { color: var(--accent); font-weight: 700; margin-right: 0.6rem; }
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0;
+    font-weight: 700;
+    max-width: 24ch;
+  }
+
+  /* Media list */
+  ol.media-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+  ol.media-list li { border-bottom: 1px solid var(--rule); }
+  ol.media-list a, ol.media-list .entry {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    padding: 1.1rem 0;
+    align-items: baseline;
+    color: var(--ink);
+  }
+  ol.media-list .date {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    padding-top: 0.2rem;
+    font-weight: 500;
+  }
+  ol.media-list .body { min-width: 0; }
+  ol.media-list .title {
+    font-weight: 500;
+    font-size: 1.02rem;
+    line-height: 1.4;
+    display: inline;
+  }
+  ol.media-list .title::after {
+    content: ' ↗';
+    color: var(--accent-mid);
+    font-weight: 600;
+    font-size: 0.85em;
+    opacity: 0.55;
+    margin-left: 0.15rem;
+    transition: opacity 0.15s ease, color 0.15s ease;
+  }
+  ol.media-list a:hover .title { color: var(--accent); }
+  ol.media-list a:hover .title::after { opacity: 1; color: var(--accent); }
+  ol.media-list .meta {
+    color: var(--muted);
+    font-size: 0.86rem;
+    margin-top: 0.3rem;
+    line-height: 1.45;
+  }
+  ol.media-list .meta i { font-style: italic; }
+  ol.media-list .lang-badge {
+    color: var(--muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding-top: 0.35rem;
+  }
+
+  /* Unverified direct URL marker */
+  ol.media-list .pending {
+    color: var(--accent-mid);
+    font-size: 0.72rem;
+    font-style: italic;
+    margin-left: 0.5rem;
+  }
+
+  @media (max-width: 640px) {
+    ol.media-list a, ol.media-list .entry {
+      grid-template-columns: 1fr auto;
+      gap: 0.6rem 1rem;
+    }
+    ol.media-list .date {
+      grid-column: 1 / -1;
+      padding-top: 0;
+      order: -1;
+    }
+    nav.primary { gap: 0.9rem; font-size: 0.85rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+
+  /* Footer */
+  footer.site {
+    padding: 2rem 0 3rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+  footer .bar { padding-top: 1.5rem; padding-bottom: 0; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--rule); }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--ink); }
+  footer .right { margin-left: auto; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="wordmark" href="/" aria-label="Sens Digital">
+      <img src="long.png" alt="Sens Digital" width="274" height="68">
+    </a>
+    <nav class="primary" aria-label="Primary">
+      <a href="/#speaking"><span data-lang="fr">Conférences</span><span data-lang="en">Speaking</span></a>
+      <a href="/#ventures"><span data-lang="fr">Investir &amp; coacher</span><span data-lang="en">Invest &amp; coach</span></a>
+      <a href="/media.html" class="here">Media</a>
+      <a href="https://ouvertarisme.fr" target="_blank" rel="noopener" class="ext">Ouvertarisme</a>
+      <button class="lang" id="langToggle" type="button" aria-label="Switch language">
+        <span id="lang-fr" class="active">FR</span> / <span id="lang-en">EN</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="eyebrow">Media</p>
+      <h1 id="page-title">
+        <span data-lang="fr">Prises de parole, <span class="accent">écrits</span>.</span>
+        <span data-lang="en">Appearances, <span class="accent">in print</span>.</span>
+      </h1>
+      <p class="lead">
+        <span data-lang="fr">Une sélection de conférences, podcasts, tribunes et essais — sur l'IA, la résilience numérique, l'open source et la construction d'entreprises.</span>
+        <span data-lang="en">A selection of talks, podcast appearances, op-eds and essays — on AI, digital resilience, open source and company building.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="cat" id="videos" aria-labelledby="videos-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num"><b>01</b> <span data-lang="fr">Vidéos</span><span data-lang="en">Videos</span></p>
+        <h2 id="videos-title">
+          <span data-lang="fr">Sur scène, à la caméra.</span>
+          <span data-lang="en">On stage, on camera.</span>
+        </h2>
+      </div>
+      <ol class="media-list">
+        <li><a href="https://scai.sorbonne-universite.fr/news/intel-invitation" target="_blank" rel="noopener">
+          <time class="date">2026·06</time>
+          <div class="body">
+            <span class="title">Diving into Innovation and Open Ecosystems with Intel</span>
+            <div class="meta">VivaTech 2026 — Intel panel (via Sorbonne SCAI)</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://pycon.de/archive/2026/speakers/TRD78B/" target="_blank" rel="noopener">
+          <time class="date">2026</time>
+          <div class="body">
+            <span class="title">Open-source business panel</span>
+            <div class="meta">PyCon DE &amp; PyData 2026 — avec Montani, Corlay, Hendorf</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://pretalx.com/pydata-paris-2025/speaker/VZDDYE" target="_blank" rel="noopener">
+          <time class="date">2025·09</time>
+          <div class="body">
+            <span class="title">Open-source Business — funding &amp; governance</span>
+            <div class="meta">PyData Paris 2025 — avec Sylvain Corlay</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://pretalx.ow2.org/ow2con-2025/talk/LAF3YN" target="_blank" rel="noopener">
+          <time class="date">2025·06</time>
+          <div class="body">
+            <span class="title">Own your AI / Maîtrisez votre IA — keynote</span>
+            <div class="meta">OW2con'25, Paris — main stage, 30 min</div>
+          </div>
+          <span class="lang-badge">EN · FR</span>
+        </a></li>
+
+        <li><a href="https://www.frenchweb.fr/le-club-fw-avec-pierre-poignant-yann-lechelle-et-alexandre-pachulski/435425" target="_blank" rel="noopener">
+          <time class="date">2022·09</time>
+          <div class="body">
+            <span class="title">Le Club FW — scale-up en temps de crise</span>
+            <div class="meta">FrenchWeb TV — avec Pierre Poignant (Branded) et Alexandre Pachulski (Talentsoft)</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://acteurspublics.fr/webtv/emissions/cyber-gov-tv/cloud-europeen-sommes-nous-a-la-hauteur-des-enjeux-de-souverainete" target="_blank" rel="noopener">
+          <time class="date">2022·06</time>
+          <div class="body">
+            <span class="title">Cloud européen, sommes-nous à la hauteur des enjeux de souveraineté&nbsp;?</span>
+            <div class="meta">Acteurs Publics — Cyber Gov TV, Journée Cyber ép. 11</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.servicesmobiles.fr/app/uploads/2020/06/GAIA-X-Programme.pdf" target="_blank" rel="noopener">
+          <time class="date">2020·06</time>
+          <div class="body">
+            <span class="title">GAIA-X: Enabler for Data- &amp; Infrastructure Ecosystems</span>
+            <div class="meta">GAIA-X — livestream, listed speaker</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://www.dailymotion.com/video/xa09ltk" target="_blank" rel="noopener">
+          <time class="date">—</time>
+          <div class="body">
+            <span class="title">Data sovereignty &amp; European cloud</span>
+            <div class="meta"><span data-lang="fr">Entretien avec Delphine Sabatier (Scaleway era)</span><span data-lang="en">Interview with Delphine Sabatier (Scaleway era)</span></div>
+          </div>
+          <span class="lang-badge">FR · EN</span>
+        </a></li>
+
+        <li><a href="https://www.scaleway.com/en/cto-forum/" target="_blank" rel="noopener">
+          <time class="date">—</time>
+          <div class="body">
+            <span class="title">Your code, your choice — opening keynote</span>
+            <div class="meta"><span data-lang="fr">Scaleway CTO Forum — multicloud, replay sur YouTube Scaleway</span><span data-lang="en">Scaleway CTO Forum — multicloud, replay on the Scaleway YouTube channel</span></div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PODCASTS -->
+  <section class="cat" id="podcasts" aria-labelledby="podcasts-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num"><b>02</b> <span data-lang="fr">Podcasts</span><span data-lang="en">Podcasts</span></p>
+        <h2 id="podcasts-title">
+          <span data-lang="fr">En conversation.</span>
+          <span data-lang="en">In conversation.</span>
+        </h2>
+      </div>
+      <ol class="media-list">
+        <li><a href="https://open.spotify.com/show/5ZdVWjo3QIdEOpGdcb8HPP" target="_blank" rel="noopener">
+          <time class="date">2026·12</time>
+          <div class="body">
+            <span class="title">L'open source, levier d'émancipation pour l'Europe&nbsp;?</span>
+            <div class="meta">Les Echos de l'IA #126 — Samir Touzani</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://podcasts.apple.com/fr/podcast/changement-d%C3%A9poque-en-cours/id1736927293" target="_blank" rel="noopener">
+          <time class="date">2026·11</time>
+          <div class="body">
+            <span class="title">Commercial B2B et bien commun — Probabl</span>
+            <div class="meta">Changement d'époque en cours (Converteo / Majelan) — Laurent Nicolas-Guennoc &amp; Lila Meghraoua</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://thebusinessofopensource.transistor.fm/episodes/the-value-of-code-is-dropping-to-zero-with-yann-lechelle" target="_blank" rel="noopener">
+          <time class="date">2026·06</time>
+          <div class="body">
+            <span class="title">The Value of Code is Dropping to Zero</span>
+            <div class="meta">The Business of Open Source — Emily Omier</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://podcasts.apple.com/podcast/id1753622802" target="_blank" rel="noopener">
+          <time class="date">2025·12</time>
+          <div class="body">
+            <span class="title">#15 — Probabl &amp; ex-Scaleway</span>
+            <div class="meta">Startup Tribune / Data Tribune — Margaux Wehr &amp; Louis Abraham</div>
+          </div>
+          <span class="lang-badge">EN · FR</span>
+        </a></li>
+
+        <li><a href="https://www.frenchweb.fr/debrief-du-sommet-de-laction-sur-lia-avec-yann-lechelle-leurope-face-a-ses-contradictions/451578" target="_blank" rel="noopener">
+          <time class="date">2025·02</time>
+          <div class="body">
+            <span class="title">Débrief du sommet de l'action sur l'IA — l'Europe face à ses contradictions</span>
+            <div class="meta">FW Perspectives / Le Club FrenchWeb — Richard Menneveux</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://changelog.com/practicalai/296" target="_blank" rel="noopener">
+          <time class="date">2024·11</time>
+          <div class="body">
+            <span class="title">scikit-learn &amp; data science you own</span>
+            <div class="meta">Practical AI #296 (Changelog) — avec Guillaume Lemaitre · host : Daniel Whitenack &amp; Chris Benson</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://the-selected-podcast.simplecast.com/episodes/yann-lechelle-WDZMSN_k" target="_blank" rel="noopener">
+          <time class="date">2024·09</time>
+          <div class="body">
+            <span class="title">Probabl, European tech sovereignty, open-source AI</span>
+            <div class="meta">Selected — The Sesamers Podcast — Dan Taylor &amp; Ben Costantini (enregistré au France Digitale Day)</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://player.fm/1BMDDzh" target="_blank" rel="noopener">
+          <time class="date">2022</time>
+          <div class="body">
+            <span class="title">Scaleway's view on datacenter sustainability</span>
+            <div class="meta">French Tech News — Chris O'Brien &amp; Ethan Pierse (enregistré au France Digitale Day)</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://podcasts.apple.com/is/podcast/french-tech-podcast-london/id1518666796" target="_blank" rel="noopener">
+          <time class="date">2021</time>
+          <div class="body">
+            <span class="title">CEO of Scaleway — the cloud that makes sense</span>
+            <div class="meta">French Tech Podcast — London</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://www.frenchweb.fr/decode-exit-yann-lechelle-decode-lacquisition-de-snips-par-sonos/385603" target="_blank" rel="noopener">
+          <time class="date">2020</time>
+          <div class="body">
+            <span class="title">Décode l'acquisition de Snips par Sonos</span>
+            <div class="meta">DECODE Exit (FrenchWeb) — Stefan Lechere &amp; Richard Menneveux</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://kanesimms.substack.com/p/all-about-snips-with-yann-lachelle-b8f" target="_blank" rel="noopener">
+          <time class="date">2018·09</time>
+          <div class="body">
+            <span class="title">All about Snips — privacy-first voice AI</span>
+            <div class="meta">VUX World — Kane Simms</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- TRIBUNES -->
+  <section class="cat" id="tribunes" aria-labelledby="tribunes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num"><b>03</b> <span data-lang="fr">Tribunes</span><span data-lang="en">Op-eds</span></p>
+        <h2 id="tribunes-title">
+          <span data-lang="fr">Dans la presse.</span>
+          <span data-lang="en">In print.</span>
+        </h2>
+      </div>
+      <ol class="media-list">
+        <li><a href="https://www.maddyness.com/category/tribunes/" target="_blank" rel="noopener">
+          <time class="date">2026·06</time>
+          <div class="body">
+            <span class="title">Pourquoi l'intelligence artificielle ne remplacera jamais le médecin</span>
+            <div class="meta">Maddyness — Tribunes</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.maddyness.com/tribunes-ia" target="_blank" rel="noopener">
+          <time class="date">2026·05</time>
+          <div class="body">
+            <span class="title">L'ascenseur social est en panne. L'IA pourrait le relancer.</span>
+            <div class="meta">Maddyness — Tribunes IA</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.maddyness.com/tribunes-ia" target="_blank" rel="noopener">
+          <time class="date">2026·05</time>
+          <div class="body">
+            <span class="title">OpenClaw, keep calm and carry on</span>
+            <div class="meta">Maddyness — Tribunes IA</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.maddyness.com/2026/03/27/lia-ne-tue-pas-le-saas-mais-seuls-ceux-qui-se-transforment-en-profiteront/" target="_blank" rel="noopener">
+          <time class="date">2026·03</time>
+          <div class="body">
+            <span class="title">L'IA ne tue pas le SaaS, mais seuls ceux qui se transforment en profiteront</span>
+            <div class="meta">Maddyness — Tribunes</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.journaldunet.com/web-tech/1545827-numerique-sortir-de-la-souverainete-pour-passer-a-la-resilience/" target="_blank" rel="noopener">
+          <time class="date">2026</time>
+          <div class="body">
+            <span class="title">Numérique&nbsp;: sortir de la souveraineté pour passer à la résilience</span>
+            <div class="meta">Journal du Net — cosigné avec David Djaïz et Jean-Noël de Galzain</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://fermigier.com/blog/2025/06/oped-digital-sovereignty-europe-must-propose-an-incisive-and-pragmatic-approach" target="_blank" rel="noopener">
+          <time class="date">2025·06</time>
+          <div class="body">
+            <span class="title">Souveraineté numérique&nbsp;: l'Europe doit proposer une approche incisive et pragmatique</span>
+            <div class="meta">La Tribune — cosigné avec Cristina Caffarra et Stefane Fermigier</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://knowledge.insead.edu/author/yann-lechelle" target="_blank" rel="noopener">
+          <time class="date">2023·11</time>
+          <div class="body">
+            <span class="title">OpenAI's Crisis Is Yet Another Wake-Up Call</span>
+            <div class="meta">INSEAD Knowledge — cosigné avec Theodoros Evgeniou et Ludo Van der Heyden</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://knowledge.insead.edu/author/yann-lechelle" target="_blank" rel="noopener">
+          <time class="date">2023</time>
+          <div class="body">
+            <span class="title">The Power of Governance for Tech Start-Up Success</span>
+            <div class="meta">INSEAD Knowledge — cosigné avec Theodoros Evgeniou et Ludo Van der Heyden</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://www.frenchweb.fr/tribune-lettre-ouverte-aux-decacornes-et-centaures-de-demain/435682" target="_blank" rel="noopener">
+          <time class="date">2022</time>
+          <div class="body">
+            <span class="title">Lettre ouverte aux décacornes et centaures de demain</span>
+            <div class="meta">FrenchWeb — Tribune (Scaleway)</div>
+          </div>
+          <span class="lang-badge">FR</span>
+        </a></li>
+
+        <li><a href="https://www.scaleway.com/fr/news/il-est-temps-de-renforcer-la-souverainete-de-nos-donnees-en-europe-une-lettre-ouverte-aux-institutions-de-lue/" target="_blank" rel="noopener">
+          <time class="date">2021</time>
+          <div class="body">
+            <span class="title">Il est temps de renforcer la souveraineté de nos données en Europe — Lettre ouverte aux institutions de l'UE</span>
+            <div class="meta">Scaleway — Lettre ouverte · <a href="https://www.scaleway.com/en/news/it-is-time-to-strengthen-our-eu-data-sovereignty-open-letter-to-eu-institutions/" target="_blank" rel="noopener">EN version</a></div>
+          </div>
+          <span class="lang-badge">FR · EN</span>
+        </a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- MEDIUM -->
+  <section class="cat" id="essays" aria-labelledby="essays-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num"><b>04</b> Medium</p>
+        <h2 id="essays-title">
+          <span data-lang="fr">Essais long format.</span>
+          <span data-lang="en">Long-form essays.</span>
+        </h2>
+      </div>
+      <ol class="media-list">
+        <li><a href="https://ylechelle.medium.com/tariffs-saas-and-open-source-towards-a-new-technological-decoupling-0b2f6ab75103" target="_blank" rel="noopener">
+          <time class="date">2025·04</time>
+          <div class="body">
+            <span class="title">Tariffs, SaaS, and Open Source — Towards a New Technological Decoupling</span>
+            <div class="meta">ylechelle.medium.com</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://ylechelle.medium.com/google-vs-apple-on-soft-skills-and-drinking-the-kool-aid-3cb1a1c9b885" target="_blank" rel="noopener">
+          <time class="date">2024·03</time>
+          <div class="body">
+            <span class="title">Google vs. Apple — on soft skills and drinking the Kool-Aid</span>
+            <div class="meta">ylechelle.medium.com</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://medium.com/probabl/the-enterprise-case-for-ai-bill-of-materials-understanding-ai-ownership-risk-and-control-a53f6ec66287" target="_blank" rel="noopener">
+          <time class="date">2024</time>
+          <div class="body">
+            <span class="title">The Enterprise Case for AI Bills of Materials — AI Ownership, Risk and Control</span>
+            <div class="meta">Probabl — cosigné avec Daniel Whitenack</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://ylechelle.medium.com/from-scaleway-to-saclay-on-a-mission-to-distribute-datascience-and-common-machine-learning-95f018bbd7f5" target="_blank" rel="noopener">
+          <time class="date">2023</time>
+          <div class="body">
+            <span class="title">From Scaleway to Saclay — distributing data science and common machine learning globally</span>
+            <div class="meta">ylechelle.medium.com</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://ylechelle.medium.com/discovering-future-proof-inc-8abae24d702b" target="_blank" rel="noopener">
+          <time class="date">2023·01</time>
+          <div class="body">
+            <span class="title">Discovering "Future Proof Inc."</span>
+            <div class="meta">ylechelle.medium.com</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://medium.com/scaleway-cloud/independence-is-a-two-way-street-or-why-the-usa-needs-a-strong-technological-europe-91a363b80f1b" target="_blank" rel="noopener">
+          <time class="date">2021·07</time>
+          <div class="body">
+            <span class="title">Independence is a two-way street — why the USA needs a strong technological Europe</span>
+            <div class="meta">Scaleway</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://medium.com/scaleway-cloud/why-reducing-e-waste-counts-as-much-as-reducing-the-clouds-energy-consumption-d643f4dcd430" target="_blank" rel="noopener">
+          <time class="date">2021·03</time>
+          <div class="body">
+            <span class="title">Why reducing e-waste counts as much as reducing the cloud's energy consumption</span>
+            <div class="meta">Scaleway</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://medium.com/scaleway-cloud/the-cloud-is-dead-long-live-the-multicloud-4ab55421f150" target="_blank" rel="noopener">
+          <time class="date">2020·06</time>
+          <div class="body">
+            <span class="title">The cloud is dead, long live the multicloud!</span>
+            <div class="meta">Scaleway</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://ylechelle.medium.com/looking-backwards-briefly-and-then-forward-again-45380e0fbb9d" target="_blank" rel="noopener">
+          <time class="date">2016</time>
+          <div class="body">
+            <span class="title">Looking backwards briefly, and then forward again</span>
+            <div class="meta">ylechelle.medium.com — first year at Snips retrospective</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://medium.com/snips-ai/inside-snips-meet-the-team-behind-the-private-by-design-voice-assistant-3df302364b44" target="_blank" rel="noopener">
+          <time class="date">2015</time>
+          <div class="body">
+            <span class="title">Inside Snips — meet the team behind the private-by-design voice assistant</span>
+            <div class="meta">Snips — cosigné avec Joseph Dureau &amp; Sébastien Maury</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://medium.com/snips-ai/the-future-of-computing-and-search-or-why-and-how-i-joined-snips-b7e7eddeffbd" target="_blank" rel="noopener">
+          <time class="date">2015·05</time>
+          <div class="body">
+            <span class="title">The future of search and computing — or why and how I joined Snips.ai</span>
+            <div class="meta">Snips</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://ylechelle.medium.com/the-app-stores-are-not-long-tail-7b14fab76c14" target="_blank" rel="noopener">
+          <time class="date">2015</time>
+          <div class="body">
+            <span class="title">The app stores are not long tail</span>
+            <div class="meta">ylechelle.medium.com</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+
+        <li><a href="https://ylechelle.medium.com/in-france-there-s-a-new-word-gafa-1cd33f651c04" target="_blank" rel="noopener">
+          <time class="date">2015</time>
+          <div class="body">
+            <span class="title">In France, there's a new word: GAFA</span>
+            <div class="meta">ylechelle.medium.com</div>
+          </div>
+          <span class="lang-badge">EN</span>
+        </a></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="bar">
+    <span>© <span id="year"></span> Sens Digital — Yann Lechelle</span>
+    <span class="right">
+      <a href="/">← <span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a>
+      <a href="https://www.linkedin.com/in/ylechelle/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://ouvertarisme.fr" target="_blank" rel="noopener">Ouvertarisme ↗</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var html = document.documentElement;
+    var btn = document.getElementById('langToggle');
+    var fr = document.getElementById('lang-fr');
+    var en = document.getElementById('lang-en');
+
+    function apply(lang) {
+      html.lang = lang;
+      fr.classList.toggle('active', lang === 'fr');
+      en.classList.toggle('active', lang === 'en');
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+
+    var stored = null;
+    try { stored = localStorage.getItem('lang'); } catch (e) {}
+    var initial = stored || ((navigator.language || 'fr').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+    apply(initial);
+
+    btn.addEventListener('click', function () {
+      apply(html.lang === 'fr' ? 'en' : 'fr');
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+
+</body>
+</html>
